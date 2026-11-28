@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import "./DashboardTopbar.css";
 
 type DashboardRole = "seeker" | "provider" | "admin";
@@ -15,6 +16,22 @@ const roleLabels: Record<DashboardRole, string> = {
 
 function DashboardTopbar({ role }: DashboardTopbarProps) {
   const [profileOpen, setProfileOpen] = useState(false);
+  const navigate = useNavigate();
+  const savedUser = localStorage.getItem("voltmate_user");
+
+  const currentUser = savedUser
+    ? JSON.parse(savedUser) as {
+        name: string;
+        email: string;
+        role: string;
+      }
+  : null;
+
+  const handleLogout = () => {
+    localStorage.removeItem("voltmate_token");
+    localStorage.removeItem("voltmate_user");
+    navigate("/login", { replace: true });
+};
 
   return (
     <header className="dashboard-topbar">
@@ -42,11 +59,12 @@ function DashboardTopbar({ role }: DashboardTopbarProps) {
             onClick={() => setProfileOpen(!profileOpen)}
             aria-expanded={profileOpen}
           >
-            <span className="profile-avatar">U</span>
+            <span className="profile-avatar">{currentUser?.name?.charAt(0).toUpperCase() || "U"}</span>
 
             <span className="profile-info">
-              <span className="profile-name">User Name</span>
+              <span className="profile-name">{currentUser?.name || "User"}</span>
               <span className="profile-role">{roleLabels[role]}</span>
+              <span className="profile-email">{currentUser?.email || ""}</span>
             </span>
 
             <span className="profile-chevron">⌄</span>
@@ -56,9 +74,7 @@ function DashboardTopbar({ role }: DashboardTopbarProps) {
             <div className="profile-dropdown">
               <button type="button">My Profile</button>
               <button type="button">Settings</button>
-              <button type="button" className="logout-button">
-                Sign Out
-              </button>
+              <button type="button" className="logout-button" onClick={handleLogout}> Sign Out </button>
             </div>
           )}
         </div>

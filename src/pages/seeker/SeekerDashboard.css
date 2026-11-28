@@ -407,3 +407,20 @@
   }
 }
 
+.become-provider-link {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 10px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 9px;
+  background: rgba(185, 232, 197, 0.15);
+  color: #eaf5eb;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.become-provider-link:hover {
+  background: rgba(185, 232, 197, 0.28);
+}

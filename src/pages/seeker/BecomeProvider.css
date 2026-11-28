@@ -1,0 +1,153 @@
+.become-provider-page {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  color: #eeeee7;
+  max-width: 900px;
+}
+
+.become-provider-header > span {
+  color: #b9d4c0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.become-provider-header h1 {
+  margin: 10px 0;
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.become-provider-header p {
+  margin: 0;
+  color: #c1c9c1;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.become-provider-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.provider-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.provider-form-group label {
+  color: #eeeeea;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.provider-form-group input,
+.provider-form-group textarea {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.provider-form-group input::placeholder,
+.provider-form-group textarea::placeholder {
+  color: rgba(238, 238, 231, 0.5);
+}
+
+.provider-form-group input:focus,
+.provider-form-group textarea:focus {
+  border-color: rgba(185, 232, 197, 0.7);
+}
+
+.provider-form-group textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.provider-form-location {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.provider-form-location h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.provider-form-location > p {
+  margin: -10px 0 0;
+  color: #c1c9c1;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.become-provider-submit {
+  align-self: flex-start;
+  padding: 13px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  background: rgba(185, 232, 197, 0.2);
+  color: #eaf5eb;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.become-provider-submit:hover {
+  background: rgba(185, 232, 197, 0.32);
+}
+
+@media (max-width: 600px) {
+  .become-provider-header h1 {
+    font-size: 24px;
+  }
+
+  .become-provider-form {
+    padding: 20px;
+  }
+
+  .provider-form-location {
+    padding: 17px;
+  }
+
+  .become-provider-submit {
+    width: 100%;
+  }
+}
+
+.provider-form-error {
+  margin: 0;
+  color: #ffaaa0;
+  font-size: 13px;
+}
+
+.provider-form-success {
+  margin: 0;
+  color: #b9e8c5;
+  font-size: 13px;
+}
+
+.become-provider-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

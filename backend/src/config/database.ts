@@ -7,7 +7,10 @@ const connectDB = async (): Promise<void> => {
     throw new Error("MONGODB_URI is not defined in environment variables");
   }
 
-  await mongoose.connect(mongoURI);
+  await mongoose.connect(mongoURI, {
+  serverSelectionTimeoutMS: 15000,
+  connectTimeoutMS: 10000,
+});
 
   console.log("MongoDB connected successfully");
 };

@@ -1,0 +1,138 @@
+.provider-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  color: #eeeee7;
+}
+
+.provider-dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.provider-dashboard-header h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.provider-dashboard-header p {
+  margin: 0;
+  color: #c1c9c1;
+  font-size: 14px;
+}
+
+.provider-status {
+  padding: 9px 16px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.provider-status.available {
+  color: #b9e8c5;
+  background: rgba(65, 155, 99, 0.18);
+}
+
+.provider-status.unavailable {
+  color: #e5c0b8;
+  background: rgba(175, 83, 69, 0.18);
+}
+
+.provider-statistics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.provider-stat-card,
+.provider-profile-card {
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.provider-stat-card span {
+  color: #c1c9c1;
+  font-size: 13px;
+}
+
+.provider-stat-card h2 {
+  margin: 14px 0 0;
+  font-size: 32px;
+  font-weight: 600;
+}
+
+.provider-profile-card h2 {
+  margin: 0 0 20px;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.provider-profile-card p {
+  margin: 12px 0;
+  color: #d6ddd6;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.provider-profile-card strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .provider-statistics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .provider-dashboard-header h1 {
+    font-size: 23px;
+  }
+
+  .provider-statistics {
+    grid-template-columns: 1fr;
+  }
+
+  .provider-stat-card,
+  .provider-profile-card {
+    padding: 19px;
+  }
+}
+
+.provider-dashboard,
+.provider-dashboard h1,
+.provider-dashboard h2,
+.provider-dashboard p,
+.provider-dashboard span,
+.provider-dashboard strong {
+  color: #eeeee7;
+}
+
+.provider-dashboard-header p,
+.provider-stat-card span,
+.provider-profile-card p {
+  color: #cbd3cb;
+}
+
+.provider-profile-card strong {
+  color: #ffffff;
+}
+
+.provider-status.available {
+  color: #b9e8c5;
+}
+
+.provider-status.unavailable {
+  color: #e5c0b8;
+}

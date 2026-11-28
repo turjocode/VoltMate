@@ -1,55 +1,109 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "./SeekerDashboard.css";
+
+const API_URL = import.meta.env.VITE_API_URL;
+
+interface Booking {
+  _id: string;
+  provider: {
+    user: {
+      name: string;
+    } | null;
+    address: string;
+  } | null;
+  chargingPort: {
+    name: string;
+  } | null;
+  device: string;
+  requestedStartTime: string;
+  status: string;
+}
+
+interface DashboardData {
+  statistics: {
+    totalBookings: number;
+    pendingBookings: number;
+    completedBookings: number;
+  };
+  recentBookings: Booking[];
+}
+
+interface UserData {
+  name: string;
+}
+
+function SeekerDashboard() {
+  const [dashboard, setDashboard] = useState<DashboardData | null>(null);
+  const [userName, setUserName] = useState("User");
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  useEffect(() => {
+  const fetchDashboard = async () => {
+    try {
+      const token = localStorage.getItem("voltmate_token");
+      const storedUser = localStorage.getItem("voltmate_user");
+
+      if (storedUser) {
+        const user: UserData = JSON.parse(storedUser);
+        setUserName(user.name);
+      }
+
+      const response = await fetch(`${API_URL}/seekers/dashboard`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "Failed to load dashboard");
+      }
+
+      setDashboard(result.data);
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Something went wrong"
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  fetchDashboard();
+}, []);
 
 const bookingStats = [
   {
     label: "Total Bookings",
-    value: "12",
+    value: dashboard?.statistics.totalBookings ?? 0,
     change: "All time",
     icon: "▤",
   },
   {
     label: "Pending Requests",
-    value: "02",
+    value: dashboard?.statistics.pendingBookings ?? 0,
     change: "Awaiting confirmation",
     icon: "◷",
   },
   {
     label: "Completed Bookings",
-    value: "08",
+    value: dashboard?.statistics.completedBookings ?? 0,
     change: "Successfully completed",
     icon: "✓",
   },
 ];
 
-const recentBookings = [
-  {
-    id: "#VM-1024",
-    provider: "Rahim Ahmed",
-    location: "Dhanmondi, Dhaka",
-    date: "Nov 26, 2026",
-    device: "Smartphone",
-    status: "Confirmed",
-  },
-  {
-    id: "#VM-1023",
-    provider: "Nusrat Jahan",
-    location: "Gulshan, Dhaka",
-    date: "Nov 24, 2026",
-    device: "Laptop",
-    status: "Completed",
-  },
-  {
-    id: "#VM-1022",
-    provider: "Tanvir Hasan",
-    location: "Uttara, Dhaka",
-    date: "Nov 22, 2026",
-    device: "Smartphone",
-    status: "Pending",
-  },
-];
+const recentBookings = dashboard?.recentBookings ?? [];
+if (loading) {
+  return <p>Loading your dashboard...</p>;
+}
 
-function SeekerDashboard() {
+if (error || !dashboard) {
+  return <p>{error || "Dashboard data unavailable"}</p>;
+}
+
   return (
     <div className="seeker-dashboard">
 
@@ -60,7 +114,7 @@ function SeekerDashboard() {
             YOUR PERSONAL DASHBOARD
           </span>
 
-          <h2>Welcome back, User.</h2>
+          <h2>Welcome back, {userName}.</h2>
 
           <p>
             Find nearby charging providers and keep track of your bookings.
@@ -71,6 +125,7 @@ function SeekerDashboard() {
           <span>+</span>
           Find a Provider
         </Link>
+        <Link to="/seeker/become-provider" className="become-provider-link">Become a Power Provider</Link>
       </section>
 
       {/* Statistics */}
@@ -146,32 +201,58 @@ function SeekerDashboard() {
             </thead>
 
             <tbody>
-              {recentBookings.map((booking) => (
-                <tr key={booking.id}>
-                  <td>
-                    <span className="booking-id">{booking.id}</span>
-                    <span className="booking-location">
-                      {booking.location}
-                    </span>
-                  </td>
+  {recentBookings.length === 0 ? (
+    <tr>
+      <td colSpan={5}>No bookings yet.</td>
+    </tr>
+  ) : (
+    recentBookings.map((booking) => (
+      <tr key={booking._id}>
+        <td>
+          <span className="booking-id">
+            #{booking._id.slice(-6).toUpperCase()}
+          </span>
+          <span className="booking-location">
+            {booking.provider?.address || "Location unavailable"}
+          </span>
+        </td>
 
-                  <td>{booking.provider}</td>
+        <td>
+          {booking.provider?.user?.name || "Provider unavailable"}
+        </td>
 
-                  <td>{booking.device}</td>
+        <td>{booking.device}</td>
 
-                  <td>{booking.date}</td>
+        <td>
+          {new Date(booking.requestedStartTime).toLocaleDateString(
+            "en-GB",
+            {
+              day: "2-digit",
+              month: "short",
+              year: "numeric",
+            }
+          )}
+        </td>
 
-                  <td>
-                    <span
-                      className={`booking-status ${booking.status.toLowerCase()}`}
-                    >
-                      <span className="status-dot" />
-                      {booking.status}
-                    </span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
+        <td>
+          <span
+            className={`booking-status ${
+              booking.status === "accepted"
+                ? "confirmed"
+                : booking.status
+            }`}
+          >
+            <span className="status-dot" />
+            {booking.status === "accepted"
+              ? "Confirmed"
+              : booking.status.charAt(0).toUpperCase() +
+                booking.status.slice(1)}
+          </span>
+        </td>
+      </tr>
+    ))
+  )}
+</tbody>
           </table>
         </div>
       </section>

@@ -15,6 +15,14 @@ import Sidebar from "./components/Sidebar/Sidebar";
 import Auth from "./pages/Auth/Auth";
 import DashboardLayout from "./layouts/DashboardLayout";
 import SeekerDashboard from "./pages/seeker/SeekerDashboard";
+import ProtectedRoute from "./components/ProtectedRoute";
+import ProviderDashboard from "./pages/provider/ProviderDashboard";
+import ChargingPorts from "./pages/provider/ChargingPorts";
+import ProviderBookings from "./pages/provider/ProviderBookings";
+import FindProviders from "./pages/seeker/FindProviders";
+import MyBookings from "./pages/seeker/MyBookings";
+import BecomeProvider from "./pages/seeker/BecomeProvider";
+
 
 function HomePage() {
   return (
@@ -69,35 +77,30 @@ function App() {
       <Route path="/signup" element={<Auth />} />
 
       {/* Seeker dashboard */}
-      <Route
-        path="/seeker"
-        element={<DashboardLayout role="seeker" />}
-      >
+      <Route path="/seeker" element={<ProtectedRoute role="seeker"> <DashboardLayout role="seeker" /> </ProtectedRoute> }>
+
         <Route path="dashboard" element={<SeekerDashboard />} />
-        <Route path="providers" element={<DashboardPlaceholder />} />
-        <Route path="bookings" element={<DashboardPlaceholder />} />
+        <Route path="providers" element={<FindProviders />} />
+        <Route path="bookings" element={<MyBookings />} />
         <Route path="history" element={<DashboardPlaceholder />} />
+        <Route path="become-provider" element={<BecomeProvider />} />
         <Route path="settings" element={<DashboardPlaceholder />} />
       </Route>
 
       {/* Provider dashboard */}
-      <Route
-        path="/provider"
-        element={<DashboardLayout role="provider" />}
-      >
-        <Route path="dashboard" element={<DashboardPlaceholder />} />
+      <Route path="/provider" element={ <ProtectedRoute role="provider"> <DashboardLayout role="provider" /> </ProtectedRoute> }>
+      
+        <Route path="dashboard" element={<ProviderDashboard />} />
         <Route path="profile" element={<DashboardPlaceholder />} />
-        <Route path="ports" element={<DashboardPlaceholder />} />
+        <Route path="ports" element={<ChargingPorts />} />
         <Route path="availability" element={<DashboardPlaceholder />} />
-        <Route path="bookings" element={<DashboardPlaceholder />} />
+        <Route path="bookings" element={<ProviderBookings />} />
         <Route path="settings" element={<DashboardPlaceholder />} />
       </Route>
 
       {/* Admin dashboard */}
-      <Route
-        path="/admin"
-        element={<DashboardLayout role="admin" />}
-      >
+      <Route path="/admin" element={ <ProtectedRoute role="admin"> <DashboardLayout role="admin" /> </ProtectedRoute> }
+>
         <Route path="dashboard" element={<DashboardPlaceholder />} />
         <Route path="users" element={<DashboardPlaceholder />} />
         <Route path="verification" element={<DashboardPlaceholder />} />

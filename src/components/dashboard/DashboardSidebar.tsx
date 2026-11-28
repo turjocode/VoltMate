@@ -18,7 +18,6 @@ const navigation = {
   provider: [
     { label: "Overview", path: "/provider/dashboard", icon: "⌂" },
     { label: "Charging Ports", path: "/provider/ports", icon: "ϟ" },
-    { label: "Availability", path: "/provider/availability", icon: "◷" },
     { label: "Bookings", path: "/provider/bookings", icon: "▤" },
   ],
 

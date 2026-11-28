@@ -1,0 +1,200 @@
+.charging-ports-page {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  color: #eeeee7;
+}
+
+.charging-ports-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.charging-ports-header h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.charging-ports-header p {
+  margin: 0;
+  color: #c1c9c1;
+  font-size: 14px;
+}
+
+.charging-port-form,
+.charging-port-card {
+  padding: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.charging-port-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.charging-port-form h2 {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 20px;
+}
+
+.charging-port-form > label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 14px;
+  color: #e2e8e2;
+}
+
+.charging-port-form input:not([type="checkbox"]) {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 9px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font: inherit;
+}
+
+.charging-port-form input:focus {
+  border-color: #a8d9b5;
+}
+
+.charging-port-form input::placeholder {
+  color: #aeb8ae;
+}
+
+.charging-port-form fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+}
+
+.charging-port-form legend {
+  padding: 0 7px;
+  font-size: 14px;
+}
+
+.charging-port-form fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: #d6ddd6;
+}
+
+.charging-port-form input[type="checkbox"] {
+  accent-color: #a8d9b5;
+}
+
+.charging-port-form > p,
+.charging-port-form > button {
+  grid-column: 1 / -1;
+}
+
+.charging-port-form > button,
+.charging-port-card button {
+  padding: 11px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 9px;
+  background: rgba(168, 217, 181, 0.18);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.charging-port-form > button:hover,
+.charging-port-card button:hover {
+  background: rgba(168, 217, 181, 0.3);
+}
+
+.charging-port-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.charging-ports-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.charging-port-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.charging-port-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.charging-port-card-header h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.charging-port-card p {
+  margin: 0;
+  color: #d6ddd6;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.charging-port-card-header span {
+  font-size: 12px;
+}
+
+.charging-port-card .available {
+  color: #b9e8c5;
+}
+
+.charging-port-card .unavailable {
+  color: #e5c0b8;
+}
+
+.charging-port-card button {
+  margin-top: 5px;
+}
+
+@media (max-width: 900px) {
+  .charging-ports-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .charging-ports-header h1 {
+    font-size: 23px;
+  }
+
+  .charging-port-form {
+    grid-template-columns: 1fr;
+    padding: 19px;
+  }
+
+  .charging-port-form h2,
+  .charging-port-form > p,
+  .charging-port-form > button {
+    grid-column: 1;
+  }
+
+  .charging-port-card {
+    padding: 19px;
+  }
+}
