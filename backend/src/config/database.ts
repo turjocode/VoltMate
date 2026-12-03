@@ -12,6 +12,7 @@ const connectDB = async (): Promise<void> => {
   connectTimeoutMS: 10000,
 });
 
+  console.log("Connected database:", mongoose.connection.name);
   console.log("MongoDB connected successfully");
 };
 
