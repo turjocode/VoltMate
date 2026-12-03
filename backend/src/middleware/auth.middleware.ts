@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction, RequestHandler } from "express";
 import { verifyToken } from "../utils/token";
+import User from "../models/User";
 
 declare global {
   namespace Express {
@@ -12,11 +13,11 @@ declare global {
   }
 }
 
-export const authMiddleware: RequestHandler = (
+export const authMiddleware: RequestHandler = async (
   req: Request,
   res: Response,
   next: NextFunction
-): void => {
+): Promise<void> => {
   try {
     const authHeader = req.headers.authorization;
 
@@ -31,17 +32,36 @@ export const authMiddleware: RequestHandler = (
     const token = authHeader.split(" ")[1];
     const decoded = verifyToken(token);
 
+    const user = await User.findById(decoded.userId).select(
+      "role isActive"
+    );
+
+    if (!user || !user.isActive) {
+      res.status(401).json({
+        success: false,
+        message: "Account is inactive or no longer exists",
+      });
+      return;
+    }
+
     req.user = {
-      userId: decoded.userId,
-      role: decoded.role,
+      userId: user._id.toString(),
+      role: user.role,
     };
 
     next();
-  } catch {
-    res.status(401).json({
-      success: false,
-      message: "Invalid or expired authentication token",
-    });
+  } catch (error) {
+    if (error instanceof Error &&
+        (error.message.includes("token") ||
+         error.message.includes("Token"))) {
+      res.status(401).json({
+        success: false,
+        message: "Invalid or expired authentication token",
+      });
+      return;
+    }
+
+    next(error);
   }
 };
 

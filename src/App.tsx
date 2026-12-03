@@ -20,9 +20,15 @@ import ProviderDashboard from "./pages/provider/ProviderDashboard";
 import ChargingPorts from "./pages/provider/ChargingPorts";
 import ProviderBookings from "./pages/provider/ProviderBookings";
 import FindProviders from "./pages/seeker/FindProviders";
+import PublicProviderProfile from "./pages/seeker/PublicProviderProfile";
 import MyBookings from "./pages/seeker/MyBookings";
 import BecomeProvider from "./pages/seeker/BecomeProvider";
-
+import Profile from "./pages/profile/Profile";
+import Settings from "./pages/settings/Settings";
+import AdminDashboard from "./pages/admin/AdminDashboard";
+import AdminUsers from "./pages/admin/AdminUsers";
+import AdminVerification from "./pages/admin/AdminVerification";
+import AdminBookings from "./pages/admin/AdminBookings";
 
 function HomePage() {
   return (
@@ -80,33 +86,37 @@ function App() {
       <Route path="/seeker" element={<ProtectedRoute role="seeker"> <DashboardLayout role="seeker" /> </ProtectedRoute> }>
 
         <Route path="dashboard" element={<SeekerDashboard />} />
+        <Route path="profile" element={<Profile />} />
         <Route path="providers" element={<FindProviders />} />
+        <Route path="providers/:providerId" element={<PublicProviderProfile />}/>
         <Route path="bookings" element={<MyBookings />} />
         <Route path="history" element={<DashboardPlaceholder />} />
         <Route path="become-provider" element={<BecomeProvider />} />
-        <Route path="settings" element={<DashboardPlaceholder />} />
+        <Route path="settings" element={<Settings />} />
       </Route>
 
       {/* Provider dashboard */}
       <Route path="/provider" element={ <ProtectedRoute role="provider"> <DashboardLayout role="provider" /> </ProtectedRoute> }>
       
         <Route path="dashboard" element={<ProviderDashboard />} />
-        <Route path="profile" element={<DashboardPlaceholder />} />
+        <Route path="profile" element={<Profile />} />
         <Route path="ports" element={<ChargingPorts />} />
         <Route path="availability" element={<DashboardPlaceholder />} />
         <Route path="bookings" element={<ProviderBookings />} />
-        <Route path="settings" element={<DashboardPlaceholder />} />
+        <Route path="settings" element={<Settings />} />
       </Route>
 
       {/* Admin dashboard */}
       <Route path="/admin" element={ <ProtectedRoute role="admin"> <DashboardLayout role="admin" /> </ProtectedRoute> }
 >
-        <Route path="dashboard" element={<DashboardPlaceholder />} />
-        <Route path="users" element={<DashboardPlaceholder />} />
-        <Route path="verification" element={<DashboardPlaceholder />} />
+        <Route path="dashboard" element={<AdminDashboard />} />
+        <Route path="users" element={<AdminUsers />} />
+        <Route path="bookings" element={<AdminBookings />} />
+        <Route path="verification" element={<AdminVerification />} />
+        <Route path="profile" element={<Profile />} />
         <Route path="reports" element={<DashboardPlaceholder />} />
         <Route path="complaints" element={<DashboardPlaceholder />} />
-        <Route path="settings" element={<DashboardPlaceholder />} />
+        <Route path="settings" element={<Settings />} />
       </Route>
     </Routes>
   );

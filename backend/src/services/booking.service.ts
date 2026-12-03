@@ -25,7 +25,7 @@ export const getProviderBookings = async (userId: string) => {
 export const updateBookingStatus = async (
   userId: string,
   bookingId: string,
-  status: "accepted" | "rejected"
+  status: "accepted" | "rejected" | "completed"
 ) => {
   const user = await User.findById(userId).select("role isActive");
 
@@ -44,8 +44,14 @@ export const updateBookingStatus = async (
 
   if (!booking) throw new Error("Booking not found");
 
-  if (booking.status !== "pending") {
-    throw new Error("Only pending bookings can be updated");
+  if (status === "completed") {
+    if (booking.status !== "accepted") {
+      throw new Error("Only accepted bookings can be completed");
+    }
+  } else {
+    if (booking.status !== "pending") {
+      throw new Error("Only pending bookings can be updated");
+    }
   }
 
   booking.status = status;

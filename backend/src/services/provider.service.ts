@@ -98,6 +98,55 @@ return {
   }
 };
 
+export const updateProviderProfile = async (
+  userId: string,
+  data: {
+    description?: string;
+    address?: string;
+    longitude?: number;
+    latitude?: number;
+    serviceRadius?: number;
+  }
+) => {
+  const user = await User.findById(userId).select("role isActive");
+
+  if (!user) throw new Error("User not found");
+  if (!user.isActive) throw new Error("Your account is inactive");
+  if (user.role !== "provider") {
+    throw new Error("Provider access required");
+  }
+
+  const profile = await ProviderProfile.findOne({ user: userId });
+
+  if (!profile) throw new Error("Provider profile not found");
+
+  if (data.description !== undefined) {
+    profile.description = data.description;
+  }
+
+  if (data.address !== undefined) {
+    profile.address = data.address;
+  }
+
+  if (
+    data.longitude !== undefined &&
+    data.latitude !== undefined
+  ) {
+    profile.location = {
+      type: "Point",
+      coordinates: [data.longitude, data.latitude],
+    };
+  }
+
+  if (data.serviceRadius !== undefined) {
+    profile.serviceRadius = data.serviceRadius;
+  }
+
+  await profile.save();
+
+  return profile;
+};
+
 export const getProviderOverview = async (userId: string) => {
   const user = await User.findById(userId).select(
     "name email phone role isVerified isActive"

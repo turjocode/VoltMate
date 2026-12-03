@@ -38,10 +38,14 @@ export const changeBookingStatus = async (
 ): Promise<void> => {
   const { status } = req.body;
 
-  if (status !== "accepted" && status !== "rejected") {
+  if (
+    status !== "accepted" &&
+    status !== "rejected" &&
+    status !== "completed"
+  ) {
     res.status(400).json({
       success: false,
-      message: "Status must be accepted or rejected",
+      message: "Status must be accepted, rejected, or completed",
     });
     return;
   }
@@ -69,7 +73,8 @@ export const changeBookingStatus = async (
         : message === "Your account is inactive" ||
             message === "Provider access required"
           ? 403
-          : message === "Only pending bookings can be updated"
+          : message === "Only pending bookings can be updated" ||
+              message === "Only accepted bookings can be completed"
             ? 409
             : 500;
 

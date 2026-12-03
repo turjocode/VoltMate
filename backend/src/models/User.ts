@@ -54,6 +54,8 @@ const userSchema = new Schema<IUser>(
   }
 );
 
+userSchema.index({ role: 1 },{unique: true, partialFilterExpression: { role: "admin" },});
+
 const User = mongoose.model<IUser>("User", userSchema);
 
 export default User;

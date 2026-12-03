@@ -295,3 +295,131 @@
   color: #b9e8c5;
   font-size: 13px;
 }
+
+/* Provider Discovery Map */
+
+.provider-discovery-map {
+  width: 100%;
+  height: 460px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.provider-discovery-map-container {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.seeker-search-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(49, 89, 201, 0.2);
+}
+
+.seeker-search-marker-dot {
+  width: 14px;
+  height: 14px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #3159c9;
+  box-shadow: 0 0 0 5px rgba(49, 89, 201, 0.25);
+}
+
+.selected-provider-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(65, 155, 99, 0.2);
+}
+
+.selected-provider-marker-dot {
+  width: 18px;
+  height: 18px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #419b63;
+  box-shadow: 0 0 0 5px rgba(65, 155, 99, 0.3);
+}
+
+@media (max-width: 520px) {
+  .provider-discovery-map {
+    height: 350px;
+    border-radius: 14px;
+  }
+}
+
+.provider-card-selected {
+  border: 2px solid #527c79 !important;
+  box-shadow: 0 0 0 3px rgba(82, 124, 121, 0.2),
+    0 12px 30px rgba(0, 0, 0, 0.15);
+  transform: translateY(-3px);
+  transition: border 0.2s ease, box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.location-search-section {
+  margin-bottom: 28px;
+}
+
+.location-search-form {
+  display: flex;
+  gap: 12px;
+  margin: 18px 0 8px;
+}
+
+.location-search-form input {
+  flex: 1;
+  min-width: 0;
+}
+
+.location-search-results {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.location-search-results button {
+  padding: 12px 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.location-attribution {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.radius-control {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.selected-search-location {
+  margin: 12px 0;
+}
+
+.location-search-error {
+  margin: 12px 0;
+  color: #e06b6b;
+}
+
+@media (max-width: 520px) {
+  .location-search-form {
+    flex-direction: column;
+  }
+
+  .location-search-form button {
+    width: 100%;
+  }
+}

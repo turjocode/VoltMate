@@ -81,7 +81,8 @@ const chargingPortSchema = new Schema<IChargingPort>(
 );
 
 chargingPortSchema.index({ provider: 1, isAvailable: 1 });
-chargingPortSchema.index({ connectors: 1, supportedDevices: 1 });
+chargingPortSchema.index({ connectors: 1 });
+chargingPortSchema.index({ supportedDevices: 1 });
 
 const ChargingPort = mongoose.model<IChargingPort>(
   "ChargingPort",

@@ -1,5 +1,10 @@
 import mongoose, { Document, Schema } from "mongoose";
 
+export interface IProviderVerificationRecord {
+  status: "approved" | "rejected";
+  reviewedBy: mongoose.Types.ObjectId;
+  reviewedAt: Date;
+}
 export interface IProviderProfile extends Document {
   user: mongoose.Types.ObjectId;
   description: string;
@@ -11,6 +16,7 @@ export interface IProviderProfile extends Document {
   serviceRadius: number;
   verificationStatus: "pending" | "approved" | "rejected";
   isAvailable: boolean;
+  verificationHistory: IProviderVerificationRecord[];
 }
 
 const providerProfileSchema = new Schema<IProviderProfile>(
@@ -62,6 +68,27 @@ const providerProfileSchema = new Schema<IProviderProfile>(
       type: String,
       enum: ["pending", "approved", "rejected"],
       default: "pending",
+    },
+    verificationHistory: {
+      type: [
+        {
+          status: {
+            type: String,
+            enum: ["approved", "rejected"],
+            required: true,
+          },
+          reviewedBy: {
+            type: Schema.Types.ObjectId,
+            ref: "User",
+            required: true,
+          },
+          reviewedAt: {
+            type: Date,
+            default: Date.now,
+          },
+        },
+      ],
+      default: [],
     },
     isAvailable: {
       type: Boolean,

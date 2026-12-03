@@ -1,0 +1,518 @@
+import { Request, Response, RequestHandler } from "express";
+import { Types } from "mongoose";
+
+import {
+  getAdminDashboardStats,
+  getAdminUsers as getAdminUsersService,
+  getAdminUserDetails as getAdminUserDetailsService,
+  updateAdminUserStatus as updateAdminUserStatusService,
+  getAdminProviders as getAdminProvidersService,
+  updateProviderVerification as updateProviderVerificationService,
+  getProviderVerificationHistory as getProviderVerificationHistoryService,
+  getAdminBookings as getAdminBookingsService,
+getAdminBookingDetails as getAdminBookingDetailsService,
+} from "../services/admin.service";
+
+export const getAdminDashboard: RequestHandler = async (
+  req: Request,
+  res: Response
+): Promise<void> => {
+  try {
+    const stats = await getAdminDashboardStats();
+
+    res.status(200).json({
+      success: true,
+      message: "Admin dashboard statistics retrieved successfully",
+      data: stats,
+    });
+  } catch (error) {
+    console.error("Admin dashboard error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Failed to retrieve admin dashboard statistics",
+    });
+  }
+};
+
+// Get all users with search, filters, and pagination.
+export const getAdminUsers: RequestHandler = async (
+  req: Request,
+  res: Response
+): Promise<void> => {
+  try {
+    const page = Number(req.query.page ?? 1);
+    const limit = Number(req.query.limit ?? 10);
+
+    if (
+      !Number.isInteger(page) ||
+      page < 1 ||
+      !Number.isInteger(limit) ||
+      limit < 1 ||
+      limit > 100
+    ) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid pagination parameters",
+      });
+      return;
+    }
+
+    const role = req.query.role;
+    const status = req.query.status;
+    const search = req.query.search;
+
+    if (
+      role !== undefined &&
+      !["seeker", "provider", "admin"].includes(String(role))
+    ) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid user role filter",
+      });
+      return;
+    }
+
+    if (
+      status !== undefined &&
+      !["active", "inactive"].includes(String(status))
+    ) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid account status filter",
+      });
+      return;
+    }
+
+    const result = await getAdminUsersService({
+      page,
+      limit,
+      search: typeof search === "string" ? search : undefined,
+      role: role as "seeker" | "provider" | "admin" | undefined,
+      status: status as "active" | "inactive" | undefined,
+    });
+
+    res.status(200).json({
+      success: true,
+      message: "Users retrieved successfully",
+      data: result,
+    });
+  } catch (error) {
+    console.error("Admin users error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Failed to retrieve users",
+    });
+  }
+};
+
+// Get an individual user's details and booking history.
+export const getAdminUserDetails: RequestHandler = async (
+  req: Request,
+  res: Response
+): Promise<void> => {
+  try {
+    const userId = Array.isArray(req.params.userId)
+         ? req.params.userId[0]
+         : req.params.userId;
+
+    if (!Types.ObjectId.isValid(userId)) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid user ID",
+      });
+      return;
+    }
+
+    const result = await getAdminUserDetailsService(userId);
+
+    res.status(200).json({
+      success: true,
+      message: "User details retrieved successfully",
+      data: result,
+    });
+  } catch (error) {
+    if (error instanceof Error && error.message === "User not found") {
+      res.status(404).json({
+        success: false,
+        message: error.message,
+      });
+      return;
+    }
+
+    console.error("Admin user details error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Failed to retrieve user details",
+    });
+  }
+};
+
+// Activate or deactivate a user account.
+export const updateAdminUserStatus: RequestHandler = async (
+  req: Request,
+  res: Response
+): Promise<void> => {
+  try {
+    const userId = Array.isArray(req.params.userId)
+         ? req.params.userId[0]
+         : req.params.userId;
+    
+    const { isActive } = req.body;
+
+    if (!Types.ObjectId.isValid(userId)) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid user ID",
+      });
+      return;
+    }
+
+    if (typeof isActive !== "boolean") {
+      res.status(400).json({
+        success: false,
+        message: "isActive must be a boolean",
+      });
+      return;
+    }
+
+    if (!req.user) {
+      res.status(401).json({
+        success: false,
+        message: "Authentication required",
+      });
+      return;
+    }
+
+    const updatedUser = await updateAdminUserStatusService(
+      userId,
+      isActive,
+      req.user.userId
+    );
+
+    res.status(200).json({
+      success: true,
+      message: `User account ${isActive ? "activated" : "deactivated"} successfully`,
+      data: updatedUser,
+    });
+  } catch (error) {
+    if (error instanceof Error) {
+      if (error.message === "User not found") {
+        res.status(404).json({
+          success: false,
+          message: error.message,
+        });
+        return;
+      }
+
+      if (
+        error.message.includes("cannot") ||
+        error.message.includes("cannot be changed")
+      ) {
+        res.status(403).json({
+          success: false,
+          message: error.message,
+        });
+        return;
+      }
+    }
+
+    console.error("Admin user status error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Failed to update user account status",
+    });
+  }
+};
+
+export const getAdminProviders: RequestHandler = async (
+  req: Request,
+  res: Response
+): Promise<void> => {
+  try {
+    const page = Number(req.query.page ?? 1);
+    const limit = Number(req.query.limit ?? 10);
+
+    if (
+      !Number.isInteger(page) ||
+      page < 1 ||
+      !Number.isInteger(limit) ||
+      limit < 1 ||
+      limit > 100
+    ) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid pagination parameters",
+      });
+      return;
+    }
+
+    const status = req.query.status;
+    const search = req.query.search;
+
+    if (
+      status !== undefined &&
+      !["pending", "approved", "rejected"].includes(String(status))
+    ) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid verification status filter",
+      });
+      return;
+    }
+
+    const result = await getAdminProvidersService({
+      page,
+      limit,
+      search: typeof search === "string" ? search : undefined,
+      status: status as "pending" | "approved" | "rejected" | undefined,
+    });
+
+    res.status(200).json({
+      success: true,
+      message: "Provider applications retrieved successfully",
+      data: result,
+    });
+  } catch (error) {
+    console.error("Admin providers error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Failed to retrieve provider applications",
+    });
+  }
+};
+
+export const updateAdminProviderVerification: RequestHandler = async (
+  req: Request,
+  res: Response
+): Promise<void> => {
+  try {
+    const providerId = Array.isArray(req.params.providerId)
+      ? req.params.providerId[0]
+      : req.params.providerId;
+
+    const { verificationStatus } = req.body;
+
+    if (!Types.ObjectId.isValid(providerId)) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid provider ID",
+      });
+      return;
+    }
+
+    if (!["approved", "rejected"].includes(verificationStatus)) {
+      res.status(400).json({
+        success: false,
+        message: "Verification status must be approved or rejected",
+      });
+      return;
+    }
+
+    if (!req.user) {
+        res.status(401).json({
+            success: false,
+            message: "Authentication required",
+        });
+        return;
+    }
+
+    const updatedProvider = await updateProviderVerificationService(
+        providerId,
+        verificationStatus,
+        req.user.userId
+    );
+
+    res.status(200).json({
+      success: true,
+      message: `Provider application ${verificationStatus} successfully`,
+      data: updatedProvider,
+    });
+  } catch (error) {
+    if (
+      error instanceof Error &&
+      error.message === "Provider application not found"
+    ) {
+      res.status(404).json({
+        success: false,
+        message: error.message,
+      });
+      return;
+    }
+
+    console.error("Admin provider verification error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Failed to update provider verification",
+    });
+  }
+};
+
+export const getAdminProviderVerificationHistory: RequestHandler = async (
+  req: Request,
+  res: Response
+): Promise<void> => {
+  try {
+    const providerId = Array.isArray(req.params.providerId)
+      ? req.params.providerId[0]
+      : req.params.providerId;
+
+    if (!Types.ObjectId.isValid(providerId)) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid provider ID",
+      });
+      return;
+    }
+
+    const history = await getProviderVerificationHistoryService(providerId);
+
+    res.status(200).json({
+      success: true,
+      message: "Provider verification history retrieved successfully",
+      data: history,
+    });
+  } catch (error) {
+    if (
+      error instanceof Error &&
+      error.message === "Provider application not found"
+    ) {
+      res.status(404).json({
+        success: false,
+        message: error.message,
+      });
+      return;
+    }
+
+    console.error("Provider verification history error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Failed to retrieve verification history",
+    });
+  }
+};
+
+// Get all bookings with search, status filters, and pagination.
+export const getAdminBookings: RequestHandler = async (
+  req: Request,
+  res: Response
+): Promise<void> => {
+  try {
+    const page = Number(req.query.page ?? 1);
+    const limit = Number(req.query.limit ?? 10);
+
+    if (
+      !Number.isInteger(page) ||
+      page < 1 ||
+      !Number.isInteger(limit) ||
+      limit < 1 ||
+      limit > 100
+    ) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid pagination parameters",
+      });
+      return;
+    }
+
+    const status = req.query.status;
+    const search = req.query.search;
+
+    const validStatuses = [
+      "pending",
+      "accepted",
+      "rejected",
+      "cancelled",
+      "completed",
+    ];
+
+    if (
+      status !== undefined &&
+      !validStatuses.includes(String(status))
+    ) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid booking status filter",
+      });
+      return;
+    }
+
+    const result = await getAdminBookingsService({
+      page,
+      limit,
+      search: typeof search === "string" ? search : undefined,
+      status: status as
+        | "pending"
+        | "accepted"
+        | "rejected"
+        | "cancelled"
+        | "completed"
+        | undefined,
+    });
+
+    res.status(200).json({
+      success: true,
+      message: "Bookings retrieved successfully",
+      data: result,
+    });
+  } catch (error) {
+    console.error("Admin bookings error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Failed to retrieve bookings",
+    });
+  }
+};
+
+// Get an individual booking's complete details.
+export const getAdminBookingDetails: RequestHandler = async (
+  req: Request,
+  res: Response
+): Promise<void> => {
+  try {
+    const bookingId = Array.isArray(req.params.bookingId)
+      ? req.params.bookingId[0]
+      : req.params.bookingId;
+
+    if (!Types.ObjectId.isValid(bookingId)) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid booking ID",
+      });
+      return;
+    }
+
+    const booking = await getAdminBookingDetailsService(bookingId);
+
+    res.status(200).json({
+      success: true,
+      message: "Booking details retrieved successfully",
+      data: booking,
+    });
+  } catch (error) {
+    if (
+      error instanceof Error &&
+      error.message === "Booking not found"
+    ) {
+      res.status(404).json({
+        success: false,
+        message: error.message,
+      });
+      return;
+    }
+
+    console.error("Admin booking details error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Failed to retrieve booking details",
+    });
+  }
+};

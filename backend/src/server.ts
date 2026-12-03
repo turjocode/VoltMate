@@ -6,6 +6,9 @@ import connectDB from "./config/database";
 import authRoutes from "./routes/auth.routes";
 import providerRoutes from "./routes/provider.routes";
 import seekerRoutes from "./routes/seeker.routes";
+import locationRoutes from "./routes/location.routes";
+import profileRoutes from "./routes/profile.routes";
+import adminRoutes from "./routes/admin.routes";
 
 dotenv.config();
 
@@ -17,6 +20,9 @@ app.use(express.json());
 app.use("/api/auth", authRoutes);
 app.use("/api/providers", providerRoutes);
 app.use("/api/seekers", seekerRoutes);
+app.use("/api/locations", locationRoutes);
+app.use("/api/profile", profileRoutes);
+app.use("/api/admin", adminRoutes);
 
 const PORT = process.env.PORT || 5000;
 

@@ -65,7 +65,7 @@ function ProviderBookings() {
 
     const updateBookingStatus = async (
   bookingId: string,
-  status: "accepted" | "rejected"
+  status: "accepted" | "rejected" | "completed"
 ) => {
   if (updatingBookingId) return;
 
@@ -164,6 +164,21 @@ function ProviderBookings() {
             </button>
           </div>
         )}
+
+        {booking.status === "accepted" && (
+          <div className="provider-booking-actions">
+            <button
+            type="button"
+            onClick={() => updateBookingStatus(booking._id, "completed")}
+            disabled={updatingBookingId !== null}
+          >
+            {updatingBookingId === booking._id
+               ? "Updating..."
+               : "Mark as Completed"}
+            </button>
+          </div>
+        )}
+        
       </div>
     ))}
   </div>

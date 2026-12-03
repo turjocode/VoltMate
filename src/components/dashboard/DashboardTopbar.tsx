@@ -71,12 +71,36 @@ function DashboardTopbar({ role }: DashboardTopbarProps) {
           </button>
 
           {profileOpen && (
-            <div className="profile-dropdown">
-              <button type="button">My Profile</button>
-              <button type="button">Settings</button>
-              <button type="button" className="logout-button" onClick={handleLogout}> Sign Out </button>
-            </div>
-          )}
+  <div className="profile-dropdown">
+    <button
+      type="button"
+      onClick={() => {
+        setProfileOpen(false);
+        navigate(`/${role}/profile`);
+      }}
+    >
+      My Profile
+    </button>
+
+    <button
+      type="button"
+      onClick={() => {
+        setProfileOpen(false);
+        navigate(`/${role}/settings`);
+      }}
+    >
+      Settings
+    </button>
+
+    <button
+      type="button"
+      className="logout-button"
+      onClick={handleLogout}
+    >
+      Sign Out
+    </button>
+  </div>
+)}
         </div>
       </div>
     </header>

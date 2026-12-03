@@ -1,7 +1,7 @@
 import { Router } from "express";
-import { getAvailableProviders } from "../controllers/seeker.controller";
+import { getAvailableProviders, getPublicProviderProfileDetails, } from "../controllers/seeker.controller";
 import { authMiddleware, requireRole,} from "../middleware/auth.middleware";
-import { createBooking, getMyBookings,getSeekerDashboard, cancelMyBooking, } from "../controllers/booking.controller";
+import { createBooking, getMyBookings, getSeekerDashboard, cancelMyBooking, } from "../controllers/booking.controller";
 
 const router = Router();
 
@@ -10,6 +10,13 @@ router.get(
   authMiddleware,
   requireRole("seeker"),
   getAvailableProviders
+);
+
+router.get(
+  "/providers/:providerId",
+  authMiddleware,
+  requireRole("seeker"),
+  getPublicProviderProfileDetails
 );
 
 router.post(

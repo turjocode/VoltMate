@@ -7,7 +7,6 @@ interface RegisterInput {
   email: string;
   phone: string;
   password: string;
-  role: "seeker" | "provider";
 }
 
 interface LoginInput {
@@ -29,7 +28,7 @@ export const registerUser = async (data: RegisterInput) => {
     email: data.email,
     phone: data.phone,
     passwordHash,
-    role: data.role,
+    role: "seeker",
   });
 
   const token = generateToken(user._id.toString(), user.role);

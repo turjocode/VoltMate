@@ -24,6 +24,7 @@ const navigation = {
   admin: [
     { label: "Overview", path: "/admin/dashboard", icon: "⌂" },
     { label: "Users", path: "/admin/users", icon: "♙" },
+    { label: "Bookings", path: "/admin/bookings", icon: "▤" },
     { label: "Verification", path: "/admin/verification", icon: "✓" },
     { label: "Reports", path: "/admin/reports", icon: "⚑" },
     { label: "Complaints", path: "/admin/complaints", icon: "▤" },

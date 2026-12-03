@@ -1,6 +1,7 @@
 import { useState, type FormEvent, type ChangeEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import "./BecomeProvider.css";
+import ProviderLocationPicker from "../../components/maps/ProviderLocationPicker";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -49,6 +50,19 @@ function BecomeProvider() {
     }));
   };
 
+  const handleMapLocationChange = (latitude: number, longitude: number) => {setFormData((prev) => ({ ...prev,
+    latitude: latitude.toString(),
+    longitude: longitude.toString(),
+  }));
+};
+
+  const handleMapAddressChange = (address: string) => {
+  setFormData((prev) => ({
+    ...prev,
+    address,
+  }));
+};
+
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
@@ -68,7 +82,7 @@ function BecomeProvider() {
       longitude < -180 ||
       longitude > 180
     ) {
-      setError("Please enter valid latitude and longitude coordinates.");
+      setError("Please select a valid service location on the map.");
       return;
     }
 
@@ -194,38 +208,14 @@ function BecomeProvider() {
 
         <div className="provider-form-location">
           <h2>Service Location</h2>
-          <p>
-            We'll add an interactive map here so you can select your
-            exact service location.
-          </p>
+          <p> Select your exact service location by clicking the map or dragging the marker. </p>
 
-          <div className="provider-form-group">
-            <label htmlFor="latitude">Latitude</label>
-            <input
-              id="latitude"
-              name="latitude"
-              type="number"
-              step="any"
-              value={formData.latitude}
-              onChange={handleChange}
-              placeholder="Latitude"
-              required
-            />
-          </div>
-
-          <div className="provider-form-group">
-            <label htmlFor="longitude">Longitude</label>
-            <input
-              id="longitude"
-              name="longitude"
-              type="number"
-              step="any"
-              value={formData.longitude}
-              onChange={handleChange}
-              placeholder="Longitude"
-              required
-            />
-          </div>
+          <ProviderLocationPicker
+            latitude={formData.latitude}
+            longitude={formData.longitude}
+            onLocationChange={handleMapLocationChange}
+            onAddressChange={handleMapAddressChange}
+          />
         </div>
 
         {error && <p className="provider-form-error">{error}</p>}

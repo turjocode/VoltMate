@@ -1,5 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import "./FindProviders.css";
+import ProviderDiscoveryMap from "../../components/maps/ProviderDiscoveryMap";
+import { useNavigate } from "react-router-dom";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -36,9 +38,16 @@ interface BookingForm {
   seekerNote: string;
 }
 
+interface LocationSearchResult {
+  displayName: string;
+  latitude: number;
+  longitude: number;
+}
+
 function FindProviders() {
+  const navigate = useNavigate();
   const [providers, setProviders] = useState<Provider[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedConnector, setSelectedConnector] = useState("all");
@@ -49,36 +58,132 @@ function FindProviders() {
   const [bookingForm, setBookingForm] = useState<BookingForm>({ chargingPortId: "", device: "phone", requestedStartTime: "", durationHours: 1, seekerNote: "",});
   const [bookingMessage, setBookingMessage] = useState("");
   const [bookingSubmitting, setBookingSubmitting] = useState(false);
+  const [searchLocation, setSearchLocation] = useState<{
+  latitude: number;
+  longitude: number;
+  displayName: string;
+} | null>(null);
+
+  const [locationQuery, setLocationQuery] = useState("");
+  const [locationResults, setLocationResults] = useState<LocationSearchResult[]>([]);
+  const [locationSearching, setLocationSearching] = useState(false);
+  const [radiusKm, setRadiusKm] = useState(5);
+  const [selectedProviderId, setSelectedProviderId] = useState<string | null>(null);
 
   useEffect(() => {
-    const fetchProviders = async () => {
-      try {
-        const token = localStorage.getItem("voltmate_token");
+  if (!searchLocation) {
+    setProviders([]);
+    setLoading(false);
+    return;
+  }
 
-        const response = await fetch(`${API_URL}/seekers/providers`, {
+  const controller = new AbortController();
+
+  const fetchProviders = async () => {
+    try {
+      setLoading(true);
+      setError("");
+
+      const token = localStorage.getItem("voltmate_token");
+
+      const params = new URLSearchParams({
+        latitude: String(searchLocation.latitude),
+        longitude: String(searchLocation.longitude),
+        radiusKm: String(radiusKm),
+      });
+
+      const response = await fetch(
+        `${API_URL}/seekers/providers?${params.toString()}`,
+        {
           headers: {
             Authorization: `Bearer ${token}`,
           },
-        });
-
-        const result = await response.json();
-
-        if (!response.ok || !result.success) {
-          throw new Error(result.message || "Failed to load providers");
+          cache: "no-store",
+          signal: controller.signal,
         }
+      );
 
-        setProviders(result.data);
-      } catch (err) {
-        setError(
-          err instanceof Error ? err.message : "Something went wrong"
-        );
-      } finally {
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "Failed to load nearby providers");
+      }
+
+      setProviders(result.data);
+    } catch (err) {
+      if (err instanceof Error && err.name !== "AbortError") {
+        setError(err.message);
+      }
+    } finally {
+      if (!controller.signal.aborted) {
         setLoading(false);
       }
-    };
+    }
+  };
 
-    fetchProviders();
-  }, []);
+  fetchProviders();
+
+  return () => controller.abort();
+}, [searchLocation, radiusKm]);
+
+  useEffect(() => {
+  if (!selectedProviderId) return;
+
+  document
+    .getElementById(`provider-${selectedProviderId}`)
+    ?.scrollIntoView({
+      behavior: "smooth",
+      block: "center",
+    });
+}, [selectedProviderId]);
+
+  const handleLocationSearch = async (
+  event: FormEvent<HTMLFormElement>
+) => {
+  event.preventDefault();
+
+  if (locationQuery.trim().length < 3) {
+    setError("Enter at least 3 characters to search for a location.");
+    return;
+  }
+
+  try {
+    setLocationSearching(true);
+    setError("");
+    setLocationResults([]);
+
+    const response = await fetch(
+      `${API_URL}/locations/search?q=${encodeURIComponent(locationQuery.trim())}`,
+      { cache: "no-store" }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.message || "Location search failed");
+    }
+
+    setLocationResults(result.data);
+  } catch (err) {
+    setError(
+      err instanceof Error ? err.message : "Location search failed"
+    );
+  } finally {
+    setLocationSearching(false);
+  }
+};
+
+const handleLocationSelect = (result: LocationSearchResult) => {
+  setSearchLocation({
+    latitude: result.latitude,
+    longitude: result.longitude,
+    displayName: result.displayName,
+  });
+
+  setLocationQuery(result.displayName);
+  setLocationResults([]);
+  setSelectedProviderId(null);
+};
 
   const filteredProviders = providers
   .map((provider) => ({
@@ -161,12 +266,82 @@ const handleBookingSubmit = async (event: React.FormEvent) => {
     setBookingSubmitting(false);
   }
 };
-  if (loading) return <p>Finding available providers...</p>;
-  if (error) return <p>{error}</p>;
 
   return (
     <div className="find-providers-page">
       <div className="find-providers-header">
+        <div className="location-search-section">
+  <h2>Find Charging Providers Near You</h2>
+  <p>Choose a location to discover available charging providers nearby.</p>
+
+  <form onSubmit={handleLocationSearch} className="location-search-form">
+    <input
+      type="text"
+      value={locationQuery}
+      onChange={(event) => setLocationQuery(event.target.value)}
+      placeholder="Search a location, area, or address..."
+      required
+    />
+
+    <button type="submit" disabled={locationSearching}>
+      {locationSearching ? "Searching..." : "Search Location"}
+    </button>
+  </form>
+
+  <div className="location-attribution">
+    Search powered by OpenStreetMap contributors.
+  </div>
+
+  {locationResults.length > 0 && (
+    <div className="location-search-results">
+      {locationResults.map((result, index) => (
+        <button
+          type="button"
+          key={`${result.latitude}-${result.longitude}-${index}`}
+          onClick={() => handleLocationSelect(result)}
+        >
+          {result.displayName}
+        </button>
+      ))}
+    </div>
+  )}
+
+  <div className="radius-control">
+    <label htmlFor="search-radius">Search radius</label>
+    <select
+      id="search-radius"
+      value={radiusKm}
+      onChange={(event) => setRadiusKm(Number(event.target.value))}
+    >
+      {[1, 3, 5, 10, 15, 25, 50].map((radius) => (
+        <option key={radius} value={radius}>
+          {radius} km
+        </option>
+      ))}
+    </select>
+  </div>
+
+  {searchLocation && (
+    <p className="selected-search-location">
+      Searching near: {searchLocation.displayName}
+    </p>
+  )}
+
+  {error && <p className="location-search-error">{error}</p>}
+
+  {loading && <p>Finding nearby providers...</p>}
+
+  {searchLocation && !loading && !error && (
+    <ProviderDiscoveryMap
+      providers={filteredProviders}
+      latitude={searchLocation.latitude}
+      longitude={searchLocation.longitude}
+      radiusKm={radiusKm}
+      selectedProviderId={selectedProviderId}
+      onProviderSelect={setSelectedProviderId}
+    />
+  )}
+</div>
         <div>
           <h1>Find Power Providers</h1>
           <p>Discover available charging ports near you.</p>
@@ -222,13 +397,14 @@ const handleBookingSubmit = async (event: React.FormEvent) => {
       ) : (
         <div className="providers-grid">
           {filteredProviders.map((provider) => (
-            <div className="provider-card" key={provider._id}>
+            <div className={`provider-card ${ selectedProviderId === provider._id ? "provider-card-selected" : "" }`} key={provider._id} id={`provider-${provider._id}`}>
               <div className="provider-card-header">
                 <h2>{provider.user.name}</h2>
                 <span>Available</span>
               </div>
 
               <p className="provider-address">{provider.address}</p>
+              <button type="button" className="view-provider-profile-button" onClick={() => navigate(`/seeker/providers/${provider._id}`)}>View Provider Profile</button>
 
               <p>
                 {provider.description || "No description provided."}
