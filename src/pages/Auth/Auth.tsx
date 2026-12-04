@@ -34,6 +34,8 @@ function Auth() {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
+  const [showLoginPassword, setShowLoginPassword] = useState(false);
+  const [showRegisterPassword, setShowRegisterPassword] = useState(false);
 
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -165,14 +167,14 @@ function Auth() {
 
             <div className="auth-input-box">
               <input
-                type="password"
+                type={showLoginPassword ? "text" : "password"}
                 placeholder="Password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 autoComplete="current-password"
                 required
               />
-              <i className="fa-solid fa-lock"></i>
+              <button type="button" className="auth-password-toggle" onClick={() => setShowLoginPassword((prev) => !prev)} aria-label={showLoginPassword ? "Hide password" : "Show password"} aria-pressed={showLoginPassword}><i className={`fa-solid ${showLoginPassword ? "fa-eye-slash" : "fa-eye"}`}></i></button>
             </div>
 
             <div className="auth-forgot">
@@ -245,7 +247,7 @@ function Auth() {
 
             <div className="auth-input-box">
               <input
-                type="password"
+                type={showRegisterPassword ? "text" : "password"}
                 placeholder="Password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -253,7 +255,7 @@ function Auth() {
                 minLength={8}
                 required
               />
-              <i className="fa-solid fa-lock"></i>
+              <button type="button" className="auth-password-toggle" onClick={() => setShowRegisterPassword((prev) => !prev)} aria-label={showRegisterPassword ? "Hide password" : "Show password"} aria-pressed={showRegisterPassword}><i className={`fa-solid ${showRegisterPassword ? "fa-eye-slash" : "fa-eye"}`}></i></button>
             </div>
 
             {error && (
@@ -282,7 +284,7 @@ function Auth() {
         <div className="auth-toggle-box">
           <div className="auth-toggle-panel auth-toggle-left">
             <h1>Welcome Back!</h1>
-            <p>Already have an account? Sign in and get connected.</p>
+            <p>New to VoltMate? Create an account and stay powered.</p>
             <button
               type="button"
               className="auth-btn auth-register-btn"
@@ -294,7 +296,7 @@ function Auth() {
 
           <div className="auth-toggle-panel auth-toggle-right">
             <h1>Hello, Welcome!</h1>
-            <p>New to VoltMate? Create an account and stay powered.</p>
+            <p>Already have an account? Sign in and get connected.</p>
             <button
               type="button"
               className="auth-btn auth-login-btn"
