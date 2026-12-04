@@ -85,7 +85,7 @@ function App() {
       <Route path="/signup" element={<Auth />} />
 
       {/* Seeker dashboard */}
-      <Route path="/seeker" element={<ProtectedRoute role="seeker"> <DashboardLayout role="seeker" /> </ProtectedRoute> }>
+      <Route path="/seeker" element={<ProtectedRoute role="seeker"><DashboardLayout role="seeker" /></ProtectedRoute>}>
 
         <Route path="dashboard" element={<SeekerDashboard />} />
         <Route path="profile" element={<Profile />} />
@@ -98,7 +98,7 @@ function App() {
       </Route>
 
       {/* Provider dashboard */}
-      <Route path="/provider" element={ <ProtectedRoute role="provider"> <DashboardLayout role="provider" /> </ProtectedRoute> }>
+      <Route path="/provider" element={ <ProtectedRoute role="provider"><DashboardLayout role="provider" /></ProtectedRoute>}>
       
         <Route path="dashboard" element={<ProviderDashboard />} />
         <Route path="profile" element={<Profile />} />
@@ -109,7 +109,7 @@ function App() {
       </Route>
 
       {/* Admin dashboard */}
-      <Route path="/admin" element={ <ProtectedRoute role="admin"> <DashboardLayout role="admin" /> </ProtectedRoute> }
+      <Route path="/admin" element={ <ProtectedRoute role="admin"><DashboardLayout role="admin" /></ProtectedRoute>}
 >
         <Route path="dashboard" element={<AdminDashboard />} />
         <Route path="users" element={<AdminUsers />} />

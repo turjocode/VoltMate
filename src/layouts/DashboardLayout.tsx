@@ -7,12 +7,13 @@ type DashboardRole = "seeker" | "provider" | "admin";
 
 interface DashboardLayoutProps {
   role: DashboardRole;
+  accountRole?: DashboardRole;
 }
 
-function DashboardLayout({ role }: DashboardLayoutProps) {
+function DashboardLayout({ role, accountRole }: DashboardLayoutProps) {
   return (
     <div className="dashboard-layout">
-      <DashboardSidebar role={role} />
+      <DashboardSidebar role={accountRole ?? role} />
 
       <div className="dashboard-main">
         <DashboardTopbar role={role} />

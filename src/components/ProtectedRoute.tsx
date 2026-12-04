@@ -1,12 +1,15 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { cloneElement, useEffect, useState, type ReactElement,} from "react";
 import { Navigate } from "react-router-dom";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
 type UserRole = "seeker" | "provider" | "admin";
 
+interface DashboardChildProps {
+  accountRole?: UserRole;
+}
 interface ProtectedRouteProps {
-  children: ReactNode;
+  children: ReactElement<DashboardChildProps>;
   role: UserRole;
 }
 
@@ -21,6 +24,7 @@ interface UserResponse {
 function ProtectedRoute({ children, role }: ProtectedRouteProps) {
   const [isChecking, setIsChecking] = useState(true);
   const [isAuthorized, setIsAuthorized] = useState(false);
+  const [accountRole, setAccountRole] = useState<UserRole | undefined>();
 
   useEffect(() => {
     const verifySession = async () => {
@@ -52,6 +56,7 @@ function ProtectedRoute({ children, role }: ProtectedRouteProps) {
           return;
         }
 
+        setAccountRole(result.data.role);
         setIsAuthorized(true);
       } catch {
         localStorage.removeItem("voltmate_token");
@@ -72,7 +77,7 @@ function ProtectedRoute({ children, role }: ProtectedRouteProps) {
     return <Navigate to="/login" replace />;
   }
 
-  return <>{children}</>;
+  return cloneElement(children, { accountRole });
 }
 
 export default ProtectedRoute;
