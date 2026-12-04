@@ -3,6 +3,8 @@ import User from "../models/User";
 import ProviderProfile from "../models/ProviderProfile";
 import Booking from "../models/Booking";
 import ChargingPort from "../models/ChargingPort";
+import Report from "../models/Report";
+import Complaint from "../models/Complaint";
 
 export const getAdminDashboardStats = async () => {
   const [
@@ -464,4 +466,222 @@ export const getAdminBookingDetails = async (bookingId: string) => {
   }
 
   return booking;
+};
+
+interface GetAdminSubmissionsOptions {
+  page: number;
+  limit: number;
+  search?: string;
+  status?: "pending" | "reviewing" | "resolved" | "dismissed";
+}
+
+export const getAdminReports = async ({
+  page,
+  limit,
+  search,
+  status,
+}: GetAdminSubmissionsOptions) => {
+  const filter: Record<string, unknown> = {};
+
+  if (status) {
+    filter.status = status;
+  }
+
+  if (search?.trim()) {
+    const escapedSearch = search.trim().replace(
+      /[.*+?^${}()|[\]\\]/g,
+      "\\$&"
+    );
+
+    const searchRegex = new RegExp(escapedSearch, "i");
+
+    const matchingUsers = await User.find({
+      $or: [
+        { name: searchRegex },
+        { email: searchRegex },
+      ],
+    })
+      .select("_id")
+      .lean();
+
+    const matchingUserIds = matchingUsers.map((user) => user._id);
+
+    filter.$or = [
+      { reporter: { $in: matchingUserIds } },
+      { reportedUser: { $in: matchingUserIds } },
+      { description: searchRegex },
+    ];
+  }
+
+  const skip = (page - 1) * limit;
+
+  const [reports, total] = await Promise.all([
+    Report.find(filter)
+      .populate("reporter", "name email phone")
+      .populate("reportedUser", "name email phone")
+      .populate("booking", "device status requestedStartTime estimatedCost")
+      .populate("reviewedBy", "name")
+      .sort({ createdAt: -1 })
+      .skip(skip)
+      .limit(limit)
+      .lean(),
+
+    Report.countDocuments(filter),
+  ]);
+
+  return {
+    reports,
+    pagination: {
+      total,
+      page,
+      limit,
+      totalPages: Math.ceil(total / limit),
+    },
+  };
+};
+
+export const getAdminReportDetails = async (reportId: string) => {
+  const report = await Report.findById(reportId)
+    .populate("reporter", "name email phone")
+    .populate("reportedUser", "name email phone")
+    .populate({
+      path: "booking",
+      populate: [
+        { path: "seeker", select: "name email phone" },
+        {
+          path: "provider",
+          select: "user address",
+          populate: { path: "user", select: "name email phone" },
+        },
+        { path: "chargingPort", select: "name" },
+      ],
+    })
+    .populate("reviewedBy", "name")
+    .lean();
+
+  if (!report) {
+    throw new Error("Report not found");
+  }
+
+  return report;
+};
+
+export const updateAdminReport = async (
+  reportId: string,
+  status: "pending" | "reviewing" | "resolved" | "dismissed",
+  adminNote: string,
+  adminId: string
+) => {
+  const report = await Report.findById(reportId);
+
+  if (!report) {
+    throw new Error("Report not found");
+  }
+
+  report.status = status;
+  report.adminNote = adminNote;
+  report.reviewedBy = new Types.ObjectId(adminId);
+  report.reviewedAt = new Date();
+
+  await report.save();
+
+  return report;
+};
+
+export const getAdminComplaints = async ({
+  page,
+  limit,
+  search,
+  status,
+}: GetAdminSubmissionsOptions) => {
+  const filter: Record<string, unknown> = {};
+
+  if (status) {
+    filter.status = status;
+  }
+
+  if (search?.trim()) {
+    const escapedSearch = search.trim().replace(
+      /[.*+?^${}()|[\]\\]/g,
+      "\\$&"
+    );
+
+    const searchRegex = new RegExp(escapedSearch, "i");
+
+    const matchingUsers = await User.find({
+      $or: [
+        { name: searchRegex },
+        { email: searchRegex },
+      ],
+    })
+      .select("_id")
+      .lean();
+
+    filter.$or = [
+      { user: { $in: matchingUsers.map((user) => user._id) } },
+      { subject: searchRegex },
+      { description: searchRegex },
+    ];
+  }
+
+  const skip = (page - 1) * limit;
+
+  const [complaints, total] = await Promise.all([
+    Complaint.find(filter)
+      .populate("user", "name email phone")
+      .populate("reviewedBy", "name")
+      .sort({ createdAt: -1 })
+      .skip(skip)
+      .limit(limit)
+      .lean(),
+
+    Complaint.countDocuments(filter),
+  ]);
+
+  return {
+    complaints,
+    pagination: {
+      total,
+      page,
+      limit,
+      totalPages: Math.ceil(total / limit),
+    },
+  };
+};
+
+export const getAdminComplaintDetails = async (
+  complaintId: string
+) => {
+  const complaint = await Complaint.findById(complaintId)
+    .populate("user", "name email phone")
+    .populate("reviewedBy", "name")
+    .lean();
+
+  if (!complaint) {
+    throw new Error("Complaint not found");
+  }
+
+  return complaint;
+};
+
+export const updateAdminComplaint = async (
+  complaintId: string,
+  status: "pending" | "reviewing" | "resolved" | "dismissed",
+  adminNote: string,
+  adminId: string
+) => {
+  const complaint = await Complaint.findById(complaintId);
+
+  if (!complaint) {
+    throw new Error("Complaint not found");
+  }
+
+  complaint.status = status;
+  complaint.adminNote = adminNote;
+  complaint.reviewedBy = new Types.ObjectId(adminId);
+  complaint.reviewedAt = new Date();
+
+  await complaint.save();
+
+  return complaint;
 };

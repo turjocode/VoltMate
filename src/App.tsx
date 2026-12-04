@@ -29,6 +29,7 @@ import AdminDashboard from "./pages/admin/AdminDashboard";
 import AdminUsers from "./pages/admin/AdminUsers";
 import AdminVerification from "./pages/admin/AdminVerification";
 import AdminBookings from "./pages/admin/AdminBookings";
+import AdminReports from "./pages/admin/AdminReports";
 
 function HomePage() {
   return (
@@ -114,7 +115,7 @@ function App() {
         <Route path="bookings" element={<AdminBookings />} />
         <Route path="verification" element={<AdminVerification />} />
         <Route path="profile" element={<Profile />} />
-        <Route path="reports" element={<DashboardPlaceholder />} />
+        <Route path="reports" element={<AdminReports />} />
         <Route path="complaints" element={<DashboardPlaceholder />} />
         <Route path="settings" element={<Settings />} />
       </Route>

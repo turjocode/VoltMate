@@ -10,7 +10,13 @@ import {
   updateProviderVerification as updateProviderVerificationService,
   getProviderVerificationHistory as getProviderVerificationHistoryService,
   getAdminBookings as getAdminBookingsService,
-getAdminBookingDetails as getAdminBookingDetailsService,
+  getAdminBookingDetails as getAdminBookingDetailsService,
+  getAdminReports as getAdminReportsService,
+  getAdminReportDetails as getAdminReportDetailsService,
+  updateAdminReport as updateAdminReportService,
+  getAdminComplaints as getAdminComplaintsService,
+  getAdminComplaintDetails as getAdminComplaintDetailsService,
+  updateAdminComplaint as updateAdminComplaintService,
 } from "../services/admin.service";
 
 export const getAdminDashboard: RequestHandler = async (
@@ -513,6 +519,390 @@ export const getAdminBookingDetails: RequestHandler = async (
     res.status(500).json({
       success: false,
       message: "Failed to retrieve booking details",
+    });
+  }
+};
+
+const validSubmissionStatuses = [
+  "pending",
+  "reviewing",
+  "resolved",
+  "dismissed",
+];
+
+const getSubmissionPagination = (req: Request) => {
+  const page = Number(req.query.page ?? 1);
+  const limit = Number(req.query.limit ?? 10);
+
+  if (
+    !Number.isInteger(page) ||
+    page < 1 ||
+    !Number.isInteger(limit) ||
+    limit < 1 ||
+    limit > 100
+  ) {
+    return null;
+  }
+
+  return {
+    page,
+    limit,
+    search: typeof req.query.search === "string"
+      ? req.query.search
+      : undefined,
+    status: req.query.status,
+  };
+};
+
+// REPORTS
+
+export const getAdminReports: RequestHandler = async (
+  req: Request,
+  res: Response
+): Promise<void> => {
+  try {
+    const options = getSubmissionPagination(req);
+
+    if (!options) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid pagination parameters",
+      });
+      return;
+    }
+
+    if (
+      options.status !== undefined &&
+      !validSubmissionStatuses.includes(String(options.status))
+    ) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid report status filter",
+      });
+      return;
+    }
+
+    const result = await getAdminReportsService({
+      page: options.page,
+      limit: options.limit,
+      search: options.search,
+      status: options.status as
+        | "pending"
+        | "reviewing"
+        | "resolved"
+        | "dismissed"
+        | undefined,
+    });
+
+    res.status(200).json({
+      success: true,
+      message: "Reports retrieved successfully",
+      data: result,
+    });
+  } catch (error) {
+    console.error("Admin reports error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Failed to retrieve reports",
+    });
+  }
+};
+
+export const getAdminReportDetails: RequestHandler = async (
+  req: Request,
+  res: Response
+): Promise<void> => {
+  try {
+    const reportId = Array.isArray(req.params.reportId)
+      ? req.params.reportId[0]
+      : req.params.reportId;
+
+    if (!Types.ObjectId.isValid(reportId)) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid report ID",
+      });
+      return;
+    }
+
+    const report = await getAdminReportDetailsService(reportId);
+
+    res.status(200).json({
+      success: true,
+      message: "Report details retrieved successfully",
+      data: report,
+    });
+  } catch (error) {
+    if (error instanceof Error && error.message === "Report not found") {
+      res.status(404).json({
+        success: false,
+        message: error.message,
+      });
+      return;
+    }
+
+    console.error("Admin report details error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Failed to retrieve report details",
+    });
+  }
+};
+
+export const updateAdminReport: RequestHandler = async (
+  req: Request,
+  res: Response
+): Promise<void> => {
+  try {
+    const reportId = Array.isArray(req.params.reportId)
+      ? req.params.reportId[0]
+      : req.params.reportId;
+
+    const { status, adminNote } = req.body;
+
+    if (!Types.ObjectId.isValid(reportId)) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid report ID",
+      });
+      return;
+    }
+
+    if (!validSubmissionStatuses.includes(status)) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid report status",
+      });
+      return;
+    }
+
+    if (
+      typeof adminNote !== "string" ||
+      adminNote.length > 2000
+    ) {
+      res.status(400).json({
+        success: false,
+        message: "Admin note must be a string of at most 2000 characters",
+      });
+      return;
+    }
+
+    if (!req.user) {
+      res.status(401).json({
+        success: false,
+        message: "Authentication required",
+      });
+      return;
+    }
+
+    const report = await updateAdminReportService(
+      reportId,
+      status,
+      adminNote,
+      req.user.userId
+    );
+
+    res.status(200).json({
+      success: true,
+      message: "Report updated successfully",
+      data: report,
+    });
+  } catch (error) {
+    if (error instanceof Error && error.message === "Report not found") {
+      res.status(404).json({
+        success: false,
+        message: error.message,
+      });
+      return;
+    }
+
+    console.error("Admin report update error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Failed to update report",
+    });
+  }
+};
+
+// COMPLAINTS
+
+export const getAdminComplaints: RequestHandler = async (
+  req: Request,
+  res: Response
+): Promise<void> => {
+  try {
+    const options = getSubmissionPagination(req);
+
+    if (!options) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid pagination parameters",
+      });
+      return;
+    }
+
+    if (
+      options.status !== undefined &&
+      !validSubmissionStatuses.includes(String(options.status))
+    ) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid complaint status filter",
+      });
+      return;
+    }
+
+    const result = await getAdminComplaintsService({
+      page: options.page,
+      limit: options.limit,
+      search: options.search,
+      status: options.status as
+        | "pending"
+        | "reviewing"
+        | "resolved"
+        | "dismissed"
+        | undefined,
+    });
+
+    res.status(200).json({
+      success: true,
+      message: "Complaints retrieved successfully",
+      data: result,
+    });
+  } catch (error) {
+    console.error("Admin complaints error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Failed to retrieve complaints",
+    });
+  }
+};
+
+export const getAdminComplaintDetails: RequestHandler = async (
+  req: Request,
+  res: Response
+): Promise<void> => {
+  try {
+    const complaintId = Array.isArray(req.params.complaintId)
+      ? req.params.complaintId[0]
+      : req.params.complaintId;
+
+    if (!Types.ObjectId.isValid(complaintId)) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid complaint ID",
+      });
+      return;
+    }
+
+    const complaint =
+      await getAdminComplaintDetailsService(complaintId);
+
+    res.status(200).json({
+      success: true,
+      message: "Complaint details retrieved successfully",
+      data: complaint,
+    });
+  } catch (error) {
+    if (
+      error instanceof Error &&
+      error.message === "Complaint not found"
+    ) {
+      res.status(404).json({
+        success: false,
+        message: error.message,
+      });
+      return;
+    }
+
+    console.error("Admin complaint details error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Failed to retrieve complaint details",
+    });
+  }
+};
+
+export const updateAdminComplaint: RequestHandler = async (
+  req: Request,
+  res: Response
+): Promise<void> => {
+  try {
+    const complaintId = Array.isArray(req.params.complaintId)
+      ? req.params.complaintId[0]
+      : req.params.complaintId;
+
+    const { status, adminNote } = req.body;
+
+    if (!Types.ObjectId.isValid(complaintId)) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid complaint ID",
+      });
+      return;
+    }
+
+    if (!validSubmissionStatuses.includes(status)) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid complaint status",
+      });
+      return;
+    }
+
+    if (
+      typeof adminNote !== "string" ||
+      adminNote.length > 2000
+    ) {
+      res.status(400).json({
+        success: false,
+        message: "Admin note must be a string of at most 2000 characters",
+      });
+      return;
+    }
+
+    if (!req.user) {
+      res.status(401).json({
+        success: false,
+        message: "Authentication required",
+      });
+      return;
+    }
+
+    const complaint = await updateAdminComplaintService(
+      complaintId,
+      status,
+      adminNote,
+      req.user.userId
+    );
+
+    res.status(200).json({
+      success: true,
+      message: "Complaint updated successfully",
+      data: complaint,
+    });
+  } catch (error) {
+    if (
+      error instanceof Error &&
+      error.message === "Complaint not found"
+    ) {
+      res.status(404).json({
+        success: false,
+        message: error.message,
+      });
+      return;
+    }
+
+    console.error("Admin complaint update error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Failed to update complaint",
     });
   }
 };
