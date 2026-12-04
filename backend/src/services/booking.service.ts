@@ -74,7 +74,7 @@ export const createSeekerBooking = async (
 
   if (!user) throw new Error("User not found");
   if (!user.isActive) throw new Error("Your account is inactive");
-  if (user.role !== "seeker") throw new Error("Seeker access required");
+  if (!["seeker", "provider"].includes(user.role)) {throw new Error("Seeker access required");}
 
   const port = await ChargingPort.findById(data.chargingPortId);
 
@@ -123,7 +123,7 @@ export const getSeekerBookings = async (userId: string) => {
 
   if (!user) throw new Error("User not found");
   if (!user.isActive) throw new Error("Your account is inactive");
-  if (user.role !== "seeker") throw new Error("Seeker access required");
+  if (!["seeker", "provider"].includes(user.role)) {throw new Error("Seeker access required");}
 
   const bookings = await Booking.find({ seeker: userId }) 
     .populate({ path: "provider", select: "address user", populate: { path: "user", select: "name",},})
@@ -141,7 +141,7 @@ export const cancelSeekerBooking = async (
 
   if (!user) throw new Error("User not found");
   if (!user.isActive) throw new Error("Your account is inactive");
-  if (user.role !== "seeker") throw new Error("Seeker access required");
+  if (!["seeker", "provider"].includes(user.role)) {throw new Error("Seeker access required");}
 
   const booking = await Booking.findOne({
     _id: bookingId,

@@ -44,9 +44,10 @@ function ProtectedRoute({ children, role }: ProtectedRouteProps) {
           throw new Error("Invalid session");
         }
 
-        if (result.data.role !== role) {
-          localStorage.removeItem("voltmate_token");
-          localStorage.removeItem("voltmate_user");
+        const hasAccess =
+          result.data.role === role || (role === "seeker" && result.data.role === "provider");
+
+        if (!hasAccess) {
           setIsAuthorized(false);
           return;
         }

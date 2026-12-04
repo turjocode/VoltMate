@@ -8,42 +8,42 @@ const router = Router();
 router.get(
   "/providers",
   authMiddleware,
-  requireRole("seeker"),
+  requireRole("seeker", "provider"),
   getAvailableProviders
 );
 
 router.get(
   "/providers/:providerId",
   authMiddleware,
-  requireRole("seeker"),
+  requireRole("seeker", "provider"),
   getPublicProviderProfileDetails
 );
 
 router.post(
   "/bookings",
   authMiddleware,
-  requireRole("seeker"),
+  requireRole("seeker", "provider"),
   createBooking
 );
 
 router.get(
   "/dashboard",
   authMiddleware,
-  requireRole("seeker"),
+  requireRole("seeker", "provider"),
   getSeekerDashboard
 );
 
 router.get(
   "/bookings",
   authMiddleware,
-  requireRole("seeker"),
+  requireRole("seeker", "provider"),
   getMyBookings
 );
 
 router.patch(
   "/bookings/:bookingId/cancel",
   authMiddleware,
-  requireRole("seeker"),
+  requireRole("seeker", "provider"),
   cancelMyBooking
 );
 

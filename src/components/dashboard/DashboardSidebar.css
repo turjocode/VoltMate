@@ -41,6 +41,36 @@
   letter-spacing: -0.8px;
 }
 
+.dashboard-workspace-switch {
+  margin: -30px 0 28px;
+}
+
+.dashboard-workspace-switch-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid rgba(135, 157, 133, 0.3);
+  border-radius: 9px;
+  background: rgba(135, 157, 133, 0.16);
+  color: #344a35;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 180ms ease, border-color 180ms ease;
+}
+
+.dashboard-workspace-switch-link:hover {
+  background: rgba(135, 157, 133, 0.3);
+  border-color: rgba(135, 157, 133, 0.55);
+}
+
+.workspace-switch-arrow {
+  margin-left: auto;
+  font-size: 17px;
+}
+
 .sidebar-section-label {
   display: block;
   padding: 0 12px;

@@ -1,4 +1,4 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import "./DashboardSidebar.css";
 
 type DashboardRole = "seeker" | "provider" | "admin";
@@ -32,7 +32,15 @@ const navigation = {
 };
 
 function DashboardSidebar({ role }: DashboardSidebarProps) {
-  const items = navigation[role];
+  const location = useLocation();
+
+  const isProviderUsingSeekerWorkspace =
+    role === "provider" && location.pathname.startsWith("/seeker");
+
+  const activeWorkspace =
+    isProviderUsingSeekerWorkspace ? "seeker" : role;
+
+  const items = navigation[activeWorkspace];
 
   return (
     <aside className="dashboard-sidebar">
@@ -40,6 +48,25 @@ function DashboardSidebar({ role }: DashboardSidebarProps) {
         <span className="brand-mark">V</span>
         <span className="brand-name">VoltMate</span>
       </div>
+
+      {role === "provider" && (
+        <div className="dashboard-workspace-switch">
+          <span className="sidebar-section-label">SWITCH WORKSPACE</span>
+
+          <NavLink to={
+            isProviderUsingSeekerWorkspace
+              ? "/provider/dashboard"
+              : "/seeker/dashboard"
+          }
+          className="dashboard-workspace-switch-link">
+          <span>{isProviderUsingSeekerWorkspace ? "ϟ" : "⌕"}</span>
+          <span>
+            {isProviderUsingSeekerWorkspace ? "Provider Workspace" : "Seeker Workspace"}
+          </span>
+          <span className="workspace-switch-arrow">→</span>
+          </NavLink>
+        </div>
+      )}
 
       <div className="dashboard-sidebar-section">
         <span className="sidebar-section-label">WORKSPACE</span>
@@ -62,7 +89,7 @@ function DashboardSidebar({ role }: DashboardSidebarProps) {
       </div>
 
       <div className="dashboard-sidebar-bottom">
-        <NavLink to={`/${role}/settings`} className="dashboard-nav-link">
+        <NavLink to={`/${activeWorkspace}/settings`} className="dashboard-nav-link">
           <span className="dashboard-nav-icon">⚙</span>
           <span>Settings</span>
         </NavLink>
