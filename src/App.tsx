@@ -10,6 +10,7 @@ import ForProviders from "./components/home/ForProviders/ForProviders";
 import WhyVoltMate from "./components/home/WhyVoltMate/WhyVoltMate";
 import SafetyTrust from "./components/home/SafetyTrust/SafetyTrust";
 import FinalCTA from "./components/home/FinalCTA/FinalCTA";
+import Contact from "./pages/Contact/Contact";
 import Sidebar from "./components/Sidebar/Sidebar";
 
 import Auth from "./pages/Auth/Auth";
@@ -79,6 +80,7 @@ function App() {
     <Routes>
       {/* Public website */}
       <Route path="/" element={<HomePage />} />
+      <Route path="/contact" element={<Contact />} />
 
       {/* Authentication */}
       <Route path="/login" element={<Auth />} />

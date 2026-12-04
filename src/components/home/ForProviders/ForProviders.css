@@ -283,31 +283,6 @@
   letter-spacing: 0.5px;
 }
 
-/* Floating badge */
-
-.provider-floating-badge {
-  position: absolute;
-  z-index: 2;
-  right: -10px;
-  bottom: 13%;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 14px 18px;
-  border: 1px solid var(--color-border);
-  border-radius: 6px;
-  background: var(--color-card);
-  color: var(--color-text);
-  font-size: 0.8rem;
-  font-weight: 600;
-  box-shadow: var(--shadow-medium);
-}
-
-.provider-floating-badge span {
-  color: var(--color-secondary);
-  font-size: 1.1rem;
-}
-
 /* Tablet */
 
 @media (max-width: 1000px) {

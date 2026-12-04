@@ -271,8 +271,8 @@ const handleBookingSubmit = async (event: React.FormEvent) => {
     <div className="find-providers-page">
       <div className="find-providers-header">
         <div className="location-search-section">
-  <h2>Find Charging Providers Near You</h2>
-  <p>Choose a location to discover available charging providers nearby.</p>
+          <h2>Find Charging Providers Near You</h2>
+          <p>Choose a location to discover available charging providers nearby.</p>
 
   <form onSubmit={handleLocationSearch} className="location-search-form">
     <input

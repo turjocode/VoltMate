@@ -195,32 +195,6 @@
   transform: scale(1.025);
 }
 
-.hero-image-caption {
-  position: absolute;
-  left: 20px;
-  bottom: 20px;
-
-  display: flex;
-  align-items: center;
-  gap: 10px;
-
-  padding: 13px 16px;
-
-  color: #ffffff;
-  background: rgba(25, 29, 27, 0.78);
-  backdrop-filter: blur(10px);
-
-  border-radius: 4px;
-  font-size: 12px;
-  font-weight: 500;
-}
-
-.caption-line {
-  width: 18px;
-  height: 2px;
-  background: #ffffff;
-}
-
 
 /* ==============================
    TABLET
@@ -338,13 +312,6 @@
 
   .hero-image-frame {
     height: 320px;
-  }
-
-  .hero-image-caption {
-    left: 12px;
-    bottom: 12px;
-    padding: 10px 12px;
-    font-size: 10px;
   }
 
 }

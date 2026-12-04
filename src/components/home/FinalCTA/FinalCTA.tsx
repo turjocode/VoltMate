@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import "./FinalCTA.css";
 
 function FinalCTA() {
@@ -22,13 +23,9 @@ function FinalCTA() {
         </p>
 
         <div className="final-cta-actions">
-          <a href="/find-charging" className="final-cta-primary">
-            Find Charging <span>↗</span>
-          </a>
+          <Link to="/seeker/providers" className="final-cta-primary">Find Charging <span>↗</span></Link>
 
-          <a href="/become-provider" className="final-cta-secondary">
-            Become a Provider
-          </a>
+          <Link to="/seeker/become-provider" className="final-cta-secondary">Become a Provider</Link>
         </div>
 
         <div className="final-cta-note">

@@ -227,39 +227,6 @@
   box-shadow: 0 0 15px rgba(0, 238, 255, 0.25);
 }
 
-.auth-social-text {
-  margin: 20px 0 12px;
-  font-family: Arial, sans-serif;
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.8);
-}
-
-.auth-social-icons {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-}
-
-.auth-social-icons a {
-  width: 38px;
-  height: 38px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  border-radius: 8px;
-  color: #fff;
-  font-size: 16px;
-  text-decoration: none;
-  transition: 0.25s ease;
-}
-
-.auth-social-icons a:hover {
-  color: #00eeff;
-  border-color: #00eeff;
-  transform: translateY(-3px);
-}
-
 /* Cyan sliding panel */
 
 .auth-toggle-box {

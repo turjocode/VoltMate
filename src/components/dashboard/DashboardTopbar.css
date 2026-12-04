@@ -16,7 +16,7 @@
 .topbar-eyebrow {
   display: block;
   margin-bottom: 5px;
-  color: #343434;
+  color: rgba(255, 255, 255, 0.7);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1.5px;
@@ -24,7 +24,7 @@
 
 .topbar-heading h1 {
   margin: 0;
-  color: #252a26;
+  color: #eeeee7;
   font-size: 20px;
   font-weight: 600;
   letter-spacing: -0.5px;
@@ -53,7 +53,7 @@
 
 .topbar-icon-button:hover {
   background: rgba(255, 255, 255, 0.35);
-  color: #202720;
+  color: #eeeee7;
 
 }
 
@@ -107,7 +107,7 @@
 }
 
 .profile-name {
-  color: #252a26;
+  color: #eeeee7;
   font-size: 12px;
   font-weight: 600;
 }
@@ -119,7 +119,7 @@
 
 .profile-chevron {
   margin-left: 5px;
-  color: #899189;
+  color: rgba(255, 255, 255, 0.8);
   font-size: 17px;
 }
 

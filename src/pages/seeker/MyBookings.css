@@ -9,6 +9,7 @@
   margin: 0 0 8px;
   font-size: 28px;
   font-weight: 600;
+  color: #eeeee7;
 }
 
 .my-bookings-header p {
@@ -67,6 +68,7 @@
   font-size: 18px;
   font-weight: 600;
   overflow-wrap: anywhere;
+  color: #eeeee7;
 }
 
 .my-booking-status {

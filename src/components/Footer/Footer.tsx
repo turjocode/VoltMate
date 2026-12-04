@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import "./Footer.css";
 
 function Footer() {
@@ -7,10 +8,10 @@ function Footer() {
         <div className="footer-main">
           {/* Brand */}
           <div className="footer-brand">
-            <a href="#home" className="footer-logo">
+            <Link to="/" className="footer-logo">
               Volt<span>Mate</span>
               <span className="footer-logo-dot">.</span>
-            </a>
+            </Link>
 
             <p>
               Power when you need it. Wherever you are.
@@ -36,10 +37,10 @@ function Footer() {
           {/* Get Started */}
           <div className="footer-column">
             <h3>Get Started</h3>
-            <a href="/find-charging">Find Charging</a>
-            <a href="/become-provider">Become a Provider</a>
-            <a href="/login">Log In</a>
-            <a href="/signup">Create Account</a>
+            <Link to="/seeker/providers">Find Charging</Link>
+            <Link to="/seeker/become-provider">Become a Provider</Link>
+            <Link to="/login">Log In</Link>
+            <Link to="/signup">Create Account</Link>
           </div>
 
           {/* Platform */}
@@ -47,7 +48,7 @@ function Footer() {
             <h3>VoltMate</h3>
             <a href="#why-voltmate">Why VoltMate</a>
             <a href="#safety">Our Commitment</a>
-            <a href="mailto:">Contact</a>
+            <Link to="/contact">Contact</Link>
           </div>
         </div>
 

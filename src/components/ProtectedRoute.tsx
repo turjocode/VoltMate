@@ -1,5 +1,5 @@
 import { cloneElement, useEffect, useState, type ReactElement,} from "react";
-import { Navigate } from "react-router-dom";
+import { Navigate, useLocation } from "react-router-dom";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -22,6 +22,7 @@ interface UserResponse {
 }
 
 function ProtectedRoute({ children, role }: ProtectedRouteProps) {
+  const location = useLocation();
   const [isChecking, setIsChecking] = useState(true);
   const [isAuthorized, setIsAuthorized] = useState(false);
   const [accountRole, setAccountRole] = useState<UserRole | undefined>();
@@ -73,9 +74,7 @@ function ProtectedRoute({ children, role }: ProtectedRouteProps) {
     return <p>Verifying your session...</p>;
   }
 
-  if (!isAuthorized) {
-    return <Navigate to="/login" replace />;
-  }
+  if (!isAuthorized) {return (<Navigate to="/login" state={{ from: location }}replace/>);}
 
   return cloneElement(children, { accountRole });
 }

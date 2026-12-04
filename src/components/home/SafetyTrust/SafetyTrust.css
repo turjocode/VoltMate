@@ -161,28 +161,6 @@
   box-shadow: 0 0 12px var(--color-primary);
 }
 
-.safety-floating-label {
-  position: absolute;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 13px 17px;
-  border: 1px solid var(--color-border);
-  border-radius: 6px;
-  background: var(--color-card);
-  box-shadow: var(--shadow-medium);
-  color: var(--color-text);
-  font-size: 0.78rem;
-  font-weight: 500;
-}
-
-.safety-floating-label span {
-  color: var(--color-primary);
-  font-size: 0.68rem;
-  font-weight: 700;
-}
-
 .safety-label-top {
   top: 2px;
   right: 0px;

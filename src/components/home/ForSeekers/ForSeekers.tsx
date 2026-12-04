@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import "./ForSeekers.css";
 
 const benefits = [
@@ -79,16 +80,6 @@ function ForSeekers() {
               <span>View providers ↗</span>
             </div>
           </div>
-
-          <div className="seekers-floating-badge badge-compatible">
-            <span className="badge-check">✓</span>
-            Device compatible
-          </div>
-
-          <div className="seekers-floating-badge badge-price">
-            <span className="badge-price-icon">৳</span>
-            Transparent pricing
-          </div>
         </div>
 
         <div className="seekers-content">
@@ -118,11 +109,8 @@ function ForSeekers() {
               </article>
             ))}
           </div>
-
-          <a className="seekers-cta" href="/find-charging">
-            Find charging near you <span>↗</span>
-          </a>
-        </div>
+            <Link className="seekers-cta" to="/seeker/providers">Find charging near you <span>↗</span></Link>
+          </div>
       </div>
     </section>
   );

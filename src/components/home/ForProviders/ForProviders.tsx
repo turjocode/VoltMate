@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import "./ForProviders.css";
 
 const benefits = [
@@ -59,11 +60,8 @@ function ForProviders() {
               </article>
             ))}
           </div>
-
-          <a className="providers-cta" href="/become-provider">
-            Become a provider <span>↗</span>
-          </a>
-        </div>
+            <Link className="providers-cta" to="/seeker/become-provider"> Become a provider <span>↗</span></Link>
+          </div>
 
         <div className="providers-visual">
           <div className="providers-visual-glow" />
@@ -123,11 +121,6 @@ function ForProviders() {
 
               <span className="activity-status">ACTIVE</span>
             </div>
-          </div>
-
-          <div className="provider-floating-badge">
-            <span>↗</span>
-            You set the price
           </div>
         </div>
       </div>

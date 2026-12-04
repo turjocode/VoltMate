@@ -235,60 +235,6 @@
   color: var(--color-primary);
 }
 
-/* Floating badges */
-
-.seekers-floating-badge {
-  position: absolute;
-  z-index: 2;
-
-  display: flex;
-  align-items: center;
-  gap: 10px;
-
-  padding: 13px 17px;
-
-  border: 1px solid var(--color-border);
-  border-radius: 6px;
-
-  background: var(--color-card);
-  color: var(--color-text);
-
-  font-size: 0.8rem;
-  font-weight: 600;
-
-  box-shadow: var(--shadow-medium);
-}
-
-.badge-compatible {
-  top: -50px;
-  right: 60px;
-}
-
-.badge-price {
-  bottom: -50px;
-  left: 60px;
-}
-
-.badge-check {
-  display: grid;
-  width: 23px;
-  height: 23px;
-  place-items: center;
-  border-radius: 50%;
-  background: rgba(101, 230, 165, 0.15);
-  color: #65e6a5;
-}
-
-.badge-price-icon {
-  display: grid;
-  width: 25px;
-  height: 25px;
-  place-items: center;
-  border-radius: 7px;
-  background: rgba(0, 212, 255, 0.12);
-  color: var(--color-primary);
-}
-
 /* Content */
 
 .seekers-content {

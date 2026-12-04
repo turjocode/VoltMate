@@ -26,11 +26,12 @@
   margin: 0 0 8px;
   font-size: 28px;
   font-weight: 600;
+  color: #eeeee7;
 }
 
 .admin-dashboard-header p {
   margin: 0;
-  color: #cbd3cb;
+  color: #eeeee7;
   font-size: 14px;
 }
 
@@ -52,10 +53,11 @@
   margin: 0;
   font-size: 19px;
   font-weight: 600;
+  color: #eeeee7;
 }
 
 .admin-section-heading span {
-  color: #c1c9c1;
+  color: #eeeee7;
   font-size: 12px;
 }
 

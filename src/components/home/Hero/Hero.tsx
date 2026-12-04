@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import './Hero.css';
 
 function Hero() {
@@ -25,14 +26,9 @@ function Hero() {
           </p>
 
           <div className="hero-buttons">
-            <a href="/find-charging" className="hero-primary-button">
-              Find Charging
-              <span>→</span>
-            </a>
+            <Link to="/seeker/providers" className="hero-primary-button">Find Charging<span>→</span></Link>
 
-            <a href="/become-provider" className="hero-secondary-button">
-              Become a Provider
-            </a>
+            <Link to="/seeker/become-provider" className="hero-secondary-button">Become a Provider</Link>
           </div>
 
           <div className="hero-features">
@@ -62,11 +58,6 @@ function Hero() {
               className="hero-image"
               fetchPriority="high"
             />
-
-            <div className="hero-image-caption">
-              <span className="caption-line"></span>
-              Power is closer than you think.
-            </div>
           </div>
         </div>
 

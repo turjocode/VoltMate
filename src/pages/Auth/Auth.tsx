@@ -65,7 +65,9 @@ function Auth() {
     localStorage.setItem("voltmate_token", data.token);
     localStorage.setItem("voltmate_user", JSON.stringify(data.user));
 
-    navigate(`/${data.user.role}/dashboard`);
+    const from = (location.state as { from?: { pathname?: string } } | null)?.from?.pathname;
+
+    navigate(from || `/${data.user.role}/dashboard`, { replace: true });
   };
 
   const handleLogin = async (
@@ -190,17 +192,6 @@ function Auth() {
             <button type="submit" className="auth-btn" disabled={isLoading}>
               {isLoading ? "Please wait..." : "Login"}
             </button>
-
-            <p className="auth-social-text">
-              or login with social platforms
-            </p>
-
-            <div className="auth-social-icons">
-              <a href="#" aria-label="Google"><i className="fa-brands fa-google"></i></a>
-              <a href="#" aria-label="Facebook"><i className="fa-brands fa-facebook-f"></i></a>
-              <a href="#" aria-label="GitHub"><i className="fa-brands fa-github"></i></a>
-              <a href="#" aria-label="LinkedIn"><i className="fa-brands fa-linkedin-in"></i></a>
-            </div>
           </form>
         </div>
 
@@ -267,17 +258,6 @@ function Auth() {
             <button type="submit" className="auth-btn" disabled={isLoading}>
               {isLoading ? "Please wait..." : "Register"}
             </button>
-
-            <p className="auth-social-text">
-              or register with social platforms
-            </p>
-
-            <div className="auth-social-icons">
-              <a href="#" aria-label="Google"><i className="fa-brands fa-google"></i></a>
-              <a href="#" aria-label="Facebook"><i className="fa-brands fa-facebook-f"></i></a>
-              <a href="#" aria-label="GitHub"><i className="fa-brands fa-github"></i></a>
-              <a href="#" aria-label="LinkedIn"><i className="fa-brands fa-linkedin-in"></i></a>
-            </div>
           </form>
         </div>
 

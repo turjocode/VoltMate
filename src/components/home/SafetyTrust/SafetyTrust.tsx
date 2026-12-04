@@ -79,16 +79,6 @@ function SafetyTrust() {
                 <span>Built for a more transparent experience</span>
               </div>
             </div>
-
-            <div className="safety-floating-label safety-label-top">
-              <span>01</span>
-              Privacy matters
-            </div>
-
-            <div className="safety-floating-label safety-label-bottom">
-              <span>02</span>
-              Transparency first
-            </div>
           </div>
 
           <div className="safety-list">
