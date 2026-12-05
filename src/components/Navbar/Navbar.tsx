@@ -94,7 +94,7 @@ function Navbar() {
       <div className="navbar-container">
 
         <a href="#home" className="navbar-logo" onClick={closeMenu}>
-          <span className="logo-icon">V</span>
+          <img src="/images/avatar.svg" alt="VoltMate" className="brand-logo"/>
           <span>
             Volt<span className="logo-highlight">Mate</span>
           </span>

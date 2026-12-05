@@ -45,7 +45,7 @@ function DashboardSidebar({ role }: DashboardSidebarProps) {
   return (
     <aside className="dashboard-sidebar">
       <div className="dashboard-sidebar-brand">
-        <span className="brand-mark">V</span>
+        <img src="/images/avatar.svg" alt="VoltMate" className="brand-logo"/>
         <span className="brand-name">VoltMate</span>
       </div>
 

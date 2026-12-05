@@ -52,15 +52,11 @@
 }
 
 .logo-icon {
-  width: 35px;
-  height: 35px;
-  display: grid;
-  place-items: center;
-  border-radius: 8px;
-  color: #ffffff;
-  background: var(--color-primary);
-  font-size: 22px;
-  font-weight: 700;
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
 }
 
 .logo-highlight {

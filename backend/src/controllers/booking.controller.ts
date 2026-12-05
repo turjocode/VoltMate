@@ -1,9 +1,6 @@
 import { Request, Response } from "express";
-import { getProviderBookings, updateBookingStatus, getSeekerBookings} from "../services/booking.service";
-import { createSeekerBooking } from "../services/booking.service";
+import { getProviderBookings, updateBookingStatus, getSeekerBookings, createSeekerBooking, cancelSeekerBooking, confirmSimulatedPayment } from "../services/booking.service";
 import { createBookingSchema } from "../validators/booking.validators";
-import { cancelSeekerBooking } from "../services/booking.service";
-
 
 export const getBookings = async (
   req: Request,
@@ -232,6 +229,55 @@ export const cancelMyBooking = async (
             message === "Seeker access required"
           ? 403
           : message === "Only pending bookings can be cancelled"
+            ? 409
+            : 500;
+
+    res.status(statusCode).json({
+      success: false,
+      message,
+    });
+  }
+};
+
+export const payForBooking = async (
+  req: Request,
+  res: Response
+): Promise<void> => {
+  const { paymentMethod } = req.body;
+
+  if (!["bkash", "nagad", "card"].includes(paymentMethod)) {
+    res.status(400).json({
+      success: false,
+      message: "Invalid payment method",
+    });
+    return;
+  }
+
+  try {
+    const booking = await confirmSimulatedPayment(
+      req.user!.userId,
+      req.params.bookingId as string,
+      paymentMethod
+    );
+
+    res.status(200).json({
+      success: true,
+      message: "Simulated payment completed successfully",
+      data: booking,
+    });
+  } catch (error) {
+    const message =
+      error instanceof Error ? error.message : "Payment failed";
+
+    const statusCode =
+      message === "User not found" || message === "Booking not found"
+        ? 404
+        : message === "Your account is inactive" ||
+            message === "Seeker access required"
+          ? 403
+          : message === "Only accepted bookings can be paid" ||
+              message === "This booking has already been paid" ||
+              message.startsWith("Payment status has changed")
             ? 409
             : 500;
 

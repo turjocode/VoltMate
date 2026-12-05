@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { getAvailableProviders, getPublicProviderProfileDetails, } from "../controllers/seeker.controller";
 import { authMiddleware, requireRole,} from "../middleware/auth.middleware";
-import { createBooking, getMyBookings, getSeekerDashboard, cancelMyBooking, } from "../controllers/booking.controller";
+import { createBooking, getMyBookings, getSeekerDashboard, cancelMyBooking, payForBooking, } from "../controllers/booking.controller";
 
 const router = Router();
 
@@ -47,6 +47,11 @@ router.patch(
   cancelMyBooking
 );
 
-
+router.patch(
+  "/bookings/:bookingId/pay",
+  authMiddleware,
+  requireRole("seeker", "provider"),
+  payForBooking
+);
 
 export default router;

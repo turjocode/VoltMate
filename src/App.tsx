@@ -24,6 +24,7 @@ import FindProviders from "./pages/seeker/FindProviders";
 import PublicProviderProfile from "./pages/seeker/PublicProviderProfile";
 import MyBookings from "./pages/seeker/MyBookings";
 import BecomeProvider from "./pages/seeker/BecomeProvider";
+import Payment from "./pages/seeker/Payment";
 import Profile from "./pages/profile/Profile";
 import Settings from "./pages/settings/Settings";
 import AdminDashboard from "./pages/admin/AdminDashboard";
@@ -94,6 +95,7 @@ function App() {
         <Route path="providers" element={<FindProviders />} />
         <Route path="providers/:providerId" element={<PublicProviderProfile />}/>
         <Route path="bookings" element={<MyBookings />} />
+        <Route path="payment/:bookingId" element={<Payment />} />
         <Route path="history" element={<DashboardPlaceholder />} />
         <Route path="become-provider" element={<BecomeProvider />} />
         <Route path="settings" element={<Settings />} />

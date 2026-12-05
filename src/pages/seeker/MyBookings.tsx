@@ -1,19 +1,13 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import "./MyBookings.css";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
 interface Booking {
   _id: string;
-  provider: {
-    address: string;
-  } | null;
-  chargingPort: {
-    name: string;
-    connectors: string[];
-    powerOutput: number;
-    pricePerHour: number;
-  } | null;
+  provider: {address: string;} | null;
+  chargingPort: {name: string; connectors: string[]; powerOutput: number; pricePerHour: number;} | null;
   device: string;
   requestedStartTime: string;
   durationHours: number;
@@ -22,6 +16,9 @@ interface Booking {
   seekerNote: string;
   providerNote: string;
   createdAt: string;
+  paymentStatus: "unpaid" | "simulated_paid";
+  paymentMethod: "bkash" | "nagad" | "card" | null;
+  paidAt: string | null;
 }
 
 function MyBookings() {
@@ -29,7 +26,8 @@ function MyBookings() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [cancellingBookingId, setCancellingBookingId] = useState<string | null>(null);
-const [actionMessage, setActionMessage] = useState("");
+  const [actionMessage, setActionMessage] = useState("");
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchBookings = async () => {
@@ -165,16 +163,13 @@ const [actionMessage, setActionMessage] = useState("");
                 </p>
               </div>
               {booking.status === "pending" && (
-  <button
-    type="button"
-    onClick={() => cancelBooking(booking._id)}
-    disabled={cancellingBookingId !== null}
-  >
-    {cancellingBookingId === booking._id
-      ? "Cancelling..."
-      : "Cancel Booking"}
-  </button>
-)}
+                <button type="button" onClick={() => cancelBooking(booking._id)} disabled={cancellingBookingId !== null}>
+                   {cancellingBookingId === booking._id ? "Cancelling..." : "Cancel Booking"}
+                 </button>
+              )}
+              {booking.status === "accepted" && booking.paymentStatus === "unpaid" && (
+                <button type="button" onClick={() => navigate(`/seeker/payment/${booking._id}`)} className="pay-now-button"> Pay Now</button>
+              )}
             </div>
           ))}
         </div>

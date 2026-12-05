@@ -159,3 +159,59 @@ export const cancelSeekerBooking = async (
 
   return booking;
 };
+
+export const confirmSimulatedPayment = async (
+  userId: string,
+  bookingId: string,
+  paymentMethod: "bkash" | "nagad" | "card"
+) => {
+  const user = await User.findById(userId).select("role isActive");
+
+  if (!user) throw new Error("User not found");
+  if (!user.isActive) throw new Error("Your account is inactive");
+
+  if (!["seeker", "provider"].includes(user.role)) {
+    throw new Error("Seeker access required");
+  }
+
+  const booking = await Booking.findOne({
+    _id: bookingId,
+    seeker: userId,
+  });
+
+  if (!booking) throw new Error("Booking not found");
+
+  if (booking.status !== "accepted") {
+    throw new Error("Only accepted bookings can be paid");
+  }
+
+  if (booking.paymentStatus === "simulated_paid") {
+    throw new Error("This booking has already been paid");
+  }
+
+  const updatedBooking = await Booking.findOneAndUpdate(
+    {
+      _id: bookingId,
+      seeker: userId,
+      status: "accepted",
+      paymentStatus: "unpaid",
+    },
+    {
+      $set: {
+        paymentStatus: "simulated_paid",
+        paymentMethod,
+        paidAt: new Date(),
+      },
+    },
+    {
+      new: true,
+      runValidators: true,
+    }
+  );
+
+  if (!updatedBooking) {
+    throw new Error("Payment status has changed. Please refresh your booking.");
+  }
+
+  return updatedBooking;
+};

@@ -14,6 +14,9 @@ export type BookingDevice =
   | "smartwatch"
   | "power-bank";
 
+export type PaymentStatus = "unpaid" | "simulated_paid";
+
+export type PaymentMethod = "bkash" | "nagad" | "card";
 export interface IBooking extends Document {
   seeker: mongoose.Types.ObjectId;
   provider: mongoose.Types.ObjectId;
@@ -25,6 +28,9 @@ export interface IBooking extends Document {
   status: BookingStatus;
   seekerNote: string;
   providerNote: string;
+  paymentStatus: PaymentStatus;
+  paymentMethod: PaymentMethod | null;
+  paidAt: Date | null;
 }
 
 const bookingSchema = new Schema<IBooking>(
@@ -68,6 +74,20 @@ const bookingSchema = new Schema<IBooking>(
       type: String,
       enum: ["pending", "accepted", "rejected", "cancelled", "completed"],
       default: "pending",
+    },
+    paymentStatus: {
+      type: String,
+      enum: ["unpaid", "simulated_paid"],
+      default: "unpaid",
+    },
+    paymentMethod: {
+      type: String,
+      enum: ["bkash", "nagad", "card", null],
+      default: null,
+    },
+    paidAt: {
+      type: Date,
+      default: null,
     },
     seekerNote: {
       type: String,
