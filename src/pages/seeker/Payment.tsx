@@ -32,12 +32,10 @@ function Payment() {
   const navigate = useNavigate();
 
   const [booking, setBooking] = useState<Booking | null>(null);
-  const [paymentMethod, setPaymentMethod] =
-    useState<PaymentMethod>("bkash");
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("bkash");
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
-  const [paymentComplete, setPaymentComplete] = useState(false);
 
   useEffect(() => {
     const fetchBooking = async () => {
@@ -104,14 +102,8 @@ function Payment() {
         throw new Error(result.message || "Payment failed");
       }
 
-      setBooking({
-        ...booking,
-        paymentStatus: "simulated_paid",
-        paymentMethod,
-        paidAt: result.data.paidAt,
-      });
+      navigate("/seeker/bookings", { replace: true });
 
-      setPaymentComplete(true);
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Payment failed"
@@ -145,13 +137,11 @@ function Payment() {
     );
   }
 
-  if (booking.paymentStatus === "simulated_paid" || paymentComplete) {
+  if (booking.paymentStatus === "simulated_paid") {
     return (
       <div className="payment-page">
         <div className="payment-success">
           <h1>Payment Successful</h1>
-          <p>Your simulated payment has been recorded.</p>
-
           <p>
             <strong>Amount:</strong> ৳{booking.estimatedCost}
           </p>
@@ -253,14 +243,6 @@ function Payment() {
           />
           Card
         </label>
-      </div>
-
-      <div className="payment-notice">
-        <p>
-          This is a simulated payment for demonstration purposes.
-          No real money will be charged, and no payment credentials
-          are required.
-        </p>
       </div>
 
       {error && <p role="alert">{error}</p>}

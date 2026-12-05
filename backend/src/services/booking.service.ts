@@ -194,7 +194,10 @@ export const confirmSimulatedPayment = async (
       _id: bookingId,
       seeker: userId,
       status: "accepted",
-      paymentStatus: "unpaid",
+      $or: [
+        { paymentStatus: "unpaid" },
+        { paymentStatus: { $exists: false } },
+      ],
     },
     {
       $set: {
