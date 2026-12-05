@@ -21,6 +21,7 @@
   margin: 10px 0 8px;
   font-size: clamp(25px, 4vw, 34px);
   font-weight: 600;
+  color: #CBD5DF;
 }
 
 .profile-page-header p,

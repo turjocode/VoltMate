@@ -153,27 +153,27 @@
 }
 
 .admin-report-status.pending {
-  color: #e8d8b5;
-  border-color: rgba(220, 190, 130, 0.3);
-  background: rgba(180, 140, 70, 0.16);
+  color: #ffffff;
+  border-color: #b88632;
+  background: #b88632;
 }
 
 .admin-report-status.reviewing {
-  color: #b8d5e8;
-  border-color: rgba(125, 170, 205, 0.3);
-  background: rgba(75, 125, 160, 0.16);
+  color: #ffffff;
+  border-color: #397da3;
+  background: #397da3;
 }
 
 .admin-report-status.resolved {
-  color: #bce1c4;
-  border-color: rgba(125, 190, 140, 0.3);
-  background: rgba(75, 145, 90, 0.16);
+  color: #ffffff;
+  border-color: #39834e;
+  background: #39834e;
 }
 
 .admin-report-status.dismissed {
-  color: #e8b6b6;
-  border-color: rgba(205, 125, 125, 0.3);
-  background: rgba(160, 75, 75, 0.16);
+  color: #ffffff;
+  border-color: #b74747;
+  background: #b74747;
 }
 
 .admin-report-view {

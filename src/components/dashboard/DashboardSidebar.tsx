@@ -12,7 +12,6 @@ const navigation = {
     { label: "Overview", path: "/seeker/dashboard", icon: "⌂" },
     { label: "Find Providers", path: "/seeker/providers", icon: "⌕" },
     { label: "My Bookings", path: "/seeker/bookings", icon: "▤" },
-    { label: "History", path: "/seeker/history", icon: "◷" },
   ],
 
   provider: [

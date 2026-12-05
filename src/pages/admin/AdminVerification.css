@@ -155,21 +155,21 @@
 }
 
 .admin-verification-badge.pending {
-  color: #e8d8b5;
-  border-color: rgba(220, 190, 130, 0.3);
-  background: rgba(180, 140, 70, 0.16);
+  color: #ffffff;
+  border-color: #b88632;
+  background: #b88632;
 }
 
 .admin-verification-badge.approved {
-  color: #bce1c4;
-  border-color: rgba(125, 190, 140, 0.3);
-  background: rgba(75, 145, 90, 0.16);
+  color: #ffffff;
+  border-color: #39834e;
+  background: #39834e;
 }
 
 .admin-verification-badge.rejected {
-  color: #e8b6b6;
-  border-color: rgba(205, 125, 125, 0.3);
-  background: rgba(160, 75, 75, 0.16);
+  color: #ffffff;
+  border-color: #b74747;
+  background: #b74747;
 }
 
 .admin-verification-actions {
@@ -414,23 +414,23 @@
 }
 
 .admin-approve-button {
-  color: #d8eadb;
-  border-color: rgba(125, 190, 140, 0.35) !important;
-  background: rgba(75, 145, 90, 0.2);
+  color: #ffffff;
+  border-color: #39834e !important;
+  background: #39834e;
 }
 
 .admin-approve-button:hover:not(:disabled) {
-  background: rgba(75, 145, 90, 0.35);
+  background: #2d6b3f;
 }
 
 .admin-reject-button {
-  color: #e8b6b6;
-  border-color: rgba(205, 125, 125, 0.35) !important;
-  background: rgba(160, 75, 75, 0.17);
+  color: #ffffff;
+  border-color: #b74747 !important;
+  background: #b74747;
 }
 
 .admin-reject-button:hover:not(:disabled) {
-  background: rgba(160, 75, 75, 0.3);
+  background: #963838;
 }
 
 /* Responsive */
