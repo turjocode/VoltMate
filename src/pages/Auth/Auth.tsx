@@ -34,6 +34,7 @@ function Auth() {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
+  const [agreedToTerms, setAgreedToTerms] = useState(false);
   const [showLoginPassword, setShowLoginPassword] = useState(false);
   const [showRegisterPassword, setShowRegisterPassword] = useState(false);
 
@@ -123,6 +124,7 @@ function Auth() {
           email,
           phone,
           password,
+          agreedToTerms,
         }),
       });
 
@@ -249,13 +251,28 @@ function Auth() {
               <button type="button" className="auth-password-toggle" onClick={() => setShowRegisterPassword((prev) => !prev)} aria-label={showRegisterPassword ? "Hide password" : "Show password"} aria-pressed={showRegisterPassword}><i className={`fa-solid ${showRegisterPassword ? "fa-eye-slash" : "fa-eye"}`}></i></button>
             </div>
 
+            <div className="auth-terms-agreement">
+              <input
+                type="checkbox"
+                id="agreeToTerms"
+                checked={agreedToTerms}
+                onChange={(e) => setAgreedToTerms(e.target.checked)}
+                required
+              />
+
+            <label htmlFor="agreeToTerms">
+              I agree to the{" "}
+              <Link to="/terms-and-conditions" target="_blank">Terms & Conditions</Link>
+            </label>
+            </div>
+
             {error && (
               <p role="alert" style={{ color: "#ff9999", fontSize: "12px" }}>
                 {error}
               </p>
             )}
 
-            <button type="submit" className="auth-btn" disabled={isLoading}>
+            <button type="submit" className="auth-btn" disabled={isLoading || !agreedToTerms}>
               {isLoading ? "Please wait..." : "Register"}
             </button>
           </form>

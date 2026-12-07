@@ -5,6 +5,14 @@ import User from "../models/User";
 
 export const register = async (req: Request, res: Response): Promise<void> => {
   try {
+    if (req.body.agreedToTerms !== true) {
+      res.status(400).json({
+        success: false,
+        message: "You must agree to the Terms & Conditions to create an account.",
+      });
+      return;
+    }
+
     const validation = registerSchema.safeParse(req.body);
 
     if (!validation.success) {

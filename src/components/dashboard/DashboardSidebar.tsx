@@ -12,12 +12,16 @@ const navigation = {
     { label: "Overview", path: "/seeker/dashboard", icon: "⌂" },
     { label: "Find Providers", path: "/seeker/providers", icon: "⌕" },
     { label: "My Bookings", path: "/seeker/bookings", icon: "▤" },
+    { label: "Reports", path: "/seeker/reports", icon: "⚑" },
+    { label: "Complaints", path: "/seeker/complaints", icon: "✉" },
   ],
 
   provider: [
     { label: "Overview", path: "/provider/dashboard", icon: "⌂" },
     { label: "Charging Ports", path: "/provider/ports", icon: "ϟ" },
     { label: "Bookings", path: "/provider/bookings", icon: "▤" },
+    { label: "Reports", path: "/provider/reports", icon: "⚑" },
+    { label: "Complaints", path: "/provider/complaints", icon: "✉" },
   ],
 
   admin: [

@@ -443,3 +443,54 @@
     animation-duration: 0.01ms !important;
   }
 }
+
+/* Terms and Conditions agreement */
+
+.auth-terms-agreement {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 9px;
+  margin: 12px 0 16px;
+  text-align: left;
+  font-family: Arial, sans-serif;
+}
+
+.auth-terms-agreement input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  margin: 2px 0 0;
+  accent-color: #00ddeb;
+  cursor: pointer;
+}
+
+.auth-terms-agreement label {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 12px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.auth-terms-agreement a {
+  color: #00eeff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.auth-terms-agreement a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.auth-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.auth-btn:disabled:hover {
+  background: #00ddeb;
+  color: #07111f;
+  box-shadow: none;
+}

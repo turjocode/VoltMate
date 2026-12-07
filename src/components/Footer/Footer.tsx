@@ -49,6 +49,7 @@ function Footer() {
             <a href="#why-voltmate">Why VoltMate</a>
             <a href="#safety">Our Commitment</a>
             <Link to="/contact">Contact</Link>
+            <Link to="/terms-and-conditions">Terms & Conditions</Link>
           </div>
         </div>
 

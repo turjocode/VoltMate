@@ -1,0 +1,250 @@
+.support-page {
+  width: 100%;
+  padding: 28px;
+  color: #f5f7fb;
+}
+
+.support-page-header {
+  margin-bottom: 28px;
+}
+
+.support-eyebrow {
+  display: inline-block;
+  margin-bottom: 9px;
+  color: #9bb7b2;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.support-page-header h1 {
+  margin: 0 0 9px;
+  color: #ffffff;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+}
+
+.support-page-header p,
+.support-card-heading p {
+  margin: 0;
+  color: rgba(239, 245, 247, 0.72);
+  line-height: 1.6;
+}
+
+.support-content-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 22px;
+}
+
+.support-card {
+  min-width: 0;
+  padding: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 18px;
+  background: rgba(13, 27, 39, 0.72);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+  backdrop-filter: blur(16px);
+}
+
+.support-card-heading {
+  margin-bottom: 22px;
+}
+
+.support-card-heading h2 {
+  margin: 0 0 7px;
+  color: #ffffff;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.25rem;
+}
+
+.support-form {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.support-form label {
+  margin-top: 8px;
+  color: #f0f4f6;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.support-form input,
+.support-form select,
+.support-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 9px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.09);
+  color: #ffffff;
+  font: inherit;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.support-form select option {
+  background: #172b3a;
+  color: #ffffff;
+}
+
+.support-form input:focus,
+.support-form select:focus,
+.support-form textarea:focus {
+  border-color: #83aaa3;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.support-form textarea {
+  resize: vertical;
+  min-height: 130px;
+}
+
+.support-form input::placeholder,
+.support-form textarea::placeholder {
+  color: rgba(235, 242, 245, 0.48);
+}
+
+.support-character-count {
+  align-self: flex-end;
+  margin-top: -5px;
+  color: rgba(239, 245, 247, 0.6);
+  font-size: 0.78rem;
+}
+
+.support-submit-button {
+  margin-top: 12px;
+  padding: 13px 18px;
+  border: none;
+  border-radius: 9px;
+  background: #527c79;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.support-submit-button:hover:not(:disabled) {
+  background: #416b67;
+  transform: translateY(-1px);
+}
+
+.support-submit-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.support-message {
+  padding: 11px 13px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+}
+
+.support-message.error {
+  background: #8d3737;
+  color: #ffffff;
+}
+
+.support-message.success {
+  background: #287448;
+  color: #ffffff;
+}
+
+.support-empty-state {
+  padding: 25px 12px;
+  color: rgba(239, 245, 247, 0.65);
+  text-align: center;
+}
+
+.support-submission-list {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.support-submission {
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.support-submission-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.support-submission-type {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.support-status-badge {
+  display: inline-flex;
+  padding: 5px 10px;
+  border-radius: 20px;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.support-status-badge.pending {
+  background: #b88632;
+}
+
+.support-status-badge.reviewing {
+  background: #397da3;
+}
+
+.support-status-badge.resolved {
+  background: #39834e;
+}
+
+.support-status-badge.dismissed {
+  background: #b74747;
+}
+
+.support-submission-category {
+  display: block;
+  margin-top: 8px;
+  color: #9bb7b2;
+  font-size: 0.78rem;
+}
+
+.support-submission-description {
+  margin: 13px 0;
+  color: rgba(245, 248, 250, 0.85);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.support-submission-date {
+  display: block;
+  margin-top: 7px;
+  color: rgba(239, 245, 247, 0.58);
+  font-size: 0.77rem;
+}
+
+@media (max-width: 900px) {
+  .support-content-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .support-page {
+    padding: 18px 14px;
+  }
+
+  .support-card {
+    padding: 19px;
+  }
+}

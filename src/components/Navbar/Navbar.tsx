@@ -109,6 +109,7 @@ function Navbar() {
           <a href="#for-seekers" onClick={closeMenu}>For Seekers</a>
           <a href="#for-providers" onClick={closeMenu}>For Providers</a>
           <a href="#safety" onClick={closeMenu}>Safety</a>
+          <a href="/terms-and-conditions" onClick={closeMenu}>Terms</a>
 
           <div className="mobile-auth">
             {themeButton}

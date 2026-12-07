@@ -33,6 +33,9 @@ import AdminVerification from "./pages/admin/AdminVerification";
 import AdminBookings from "./pages/admin/AdminBookings";
 import AdminReports from "./pages/admin/AdminReports";
 import AdminComplaints from "./pages/admin/AdminComplaints";
+import Reports from "./pages/support/Reports";
+import Complaints from "./pages/support/Complaints";
+import Terms from "./pages/terms/Terms";
 
 function HomePage() {
   return (
@@ -86,6 +89,7 @@ function App() {
       {/* Authentication */}
       <Route path="/login" element={<Auth />} />
       <Route path="/signup" element={<Auth />} />
+      <Route path="/terms-and-conditions" element={<Terms />} />
 
       {/* Seeker dashboard */}
       <Route path="/seeker" element={<ProtectedRoute role="seeker"><DashboardLayout role="seeker" /></ProtectedRoute>}>
@@ -95,6 +99,8 @@ function App() {
         <Route path="providers" element={<FindProviders />} />
         <Route path="providers/:providerId" element={<PublicProviderProfile />}/>
         <Route path="bookings" element={<MyBookings />} />
+        <Route path="reports" element={<Reports />} />
+        <Route path="complaints" element={<Complaints />} />
         <Route path="payment/:bookingId" element={<Payment />} />
         <Route path="history" element={<DashboardPlaceholder />} />
         <Route path="become-provider" element={<BecomeProvider />} />
@@ -109,6 +115,8 @@ function App() {
         <Route path="ports" element={<ChargingPorts />} />
         <Route path="availability" element={<DashboardPlaceholder />} />
         <Route path="bookings" element={<ProviderBookings />} />
+        <Route path="reports" element={<Reports />} />
+        <Route path="complaints" element={<Complaints />} />
         <Route path="settings" element={<Settings />} />
       </Route>
 
