@@ -2,11 +2,11 @@ import { z } from "zod";
 
 // Registration validation
 export const registerSchema = z.object({
-  name: z.string().min(2, "Name must be at least 2 characters"),
+  name: z.string().trim().min(2, "Name must be at least 2 characters"),
 
-  email: z.email("Invalid email address").toLowerCase(),
+  email: z.email("Invalid email address").trim().toLowerCase(),
 
-  phone: z.string().min(5, "Invalid phone number"),
+  phone: z.string().trim().min(5, "Invalid phone number"),
 
   password: z
     .string()

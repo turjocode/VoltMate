@@ -16,10 +16,8 @@ interface AuthUser {
 interface AuthResponse {
   success: boolean;
   message: string;
-  data?: {
-    user: AuthUser;
-    token: string;
-  };
+  errors?: {message: string; path: (string | number)[];}[];
+  data?: {user: AuthUser; token: string;};
 }
 
 function Auth() {
@@ -119,19 +117,15 @@ function Auth() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({
-          name,
-          email,
-          phone,
-          password,
-          agreedToTerms,
-        }),
+        body: JSON.stringify({ name, email, phone, password, agreedToTerms,}),
       });
 
       const result: AuthResponse = await response.json();
 
       if (!response.ok || !result.success) {
-        throw new Error(result.message || "Registration failed");
+        const validationMessage = result.errors ?.map((issue) => issue.message).join(", ");
+
+      throw new Error(validationMessage || result.message || "Registration failed");
       }
 
       saveSession(result.data);
@@ -250,6 +244,7 @@ function Auth() {
               />
               <button type="button" className="auth-password-toggle" onClick={() => setShowRegisterPassword((prev) => !prev)} aria-label={showRegisterPassword ? "Hide password" : "Show password"} aria-pressed={showRegisterPassword}><i className={`fa-solid ${showRegisterPassword ? "fa-eye-slash" : "fa-eye"}`}></i></button>
             </div>
+            <p className="auth-password-hint">Minimum 8 characters, including uppercase, lowercase, a number, and a special character.</p>
 
             <div className="auth-terms-agreement">
               <input

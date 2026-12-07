@@ -494,3 +494,12 @@
   color: #07111f;
   box-shadow: none;
 }
+
+.auth-password-hint {
+  margin: -8px 0 12px;
+  color: rgba(255, 255, 255, 0.7);
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  line-height: 1.5;
+  text-align: left;
+}
